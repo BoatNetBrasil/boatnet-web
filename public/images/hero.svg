@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Boat Net hero placeholder</title>
+  <desc id="desc">Abstract open water and a premium motor yacht in Boat Net navy tones.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#102d43"/><stop offset=".54" stop-color="#45677b"/><stop offset="1" stop-color="#9eb1ba"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#33566c"/><stop offset="1" stop-color="#051522"/></linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#f7fafb"/><stop offset=".58" stop-color="#aebbc2"/><stop offset="1" stop-color="#526b7a"/></linearGradient>
+    <radialGradient id="sun"><stop stop-color="#fff" stop-opacity=".76"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1920" height="1200" fill="url(#sky)"/>
+  <circle cx="1410" cy="260" r="310" fill="url(#sun)" filter="url(#blur)"/>
+  <path d="M0 510c205-28 356-27 538 1 192 30 357 25 554-3 251-35 460-30 828 26v666H0z" fill="url(#sea)"/>
+  <g opacity=".22" fill="none" stroke="#dbe7ed">
+    <path d="M0 588c206-42 412-46 619-13 195 31 392 29 590-5 236-40 474-32 711 22"/>
+    <path d="M0 655c252-32 476-17 673 16 194 33 389 27 583-10 219-42 441-39 664 2"/>
+    <path d="M0 735c234-38 465-32 692 18 169 37 350 33 542-10 225-51 453-53 686-7"/>
+    <path d="M0 820c222-25 431-4 629 41 205 47 404 37 600-12 215-54 445-59 691-18"/>
+    <path d="M0 930c205-21 415 9 630 57 205 46 415 32 628-25 211-56 431-54 662-8"/>
+  </g>
+  <g transform="translate(1080 410)">
+    <path d="M-208 250c224-19 442-24 651-14l-58 64c-181 39-381 42-601 5-18-17-15-36 8-55z" fill="url(#hull)"/>
+    <path d="M-98 195h337l99 43-482 7z" fill="#d9e2e6"/>
+    <path d="M-28 129h174l83 68H-77z" fill="#e8eef0"/>
+    <path d="M0 144h122l58 49H-50z" fill="#102b3b"/>
+    <path d="M86 102v31" stroke="#e6edef" stroke-width="7"/>
+    <path d="M87 98l170 80" stroke="#dde7eb" stroke-width="3"/>
+    <path d="M-112 307c183 37 361 35 535-7-80 66-207 109-382 129-79-44-130-85-153-122z" fill="#dbe6ea" opacity=".32"/>
+  </g>
+  <path d="M1000 760c267 54 535 53 805-4" fill="none" stroke="#fff" stroke-opacity=".27" stroke-width="5"/>
+  <path d="M980 786c296 76 596 73 900-8" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>
+  <rect width="1920" height="1200" fill="#00182c" opacity=".13"/>
+</svg>
