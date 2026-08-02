@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { FormEvent, useEffect, useRef, useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
@@ -31,6 +32,7 @@ import {
   Wrench,
   X
 } from 'lucide-react'
+import { legalNav, legalSlugs } from '@/lib/legal'
 import { localeMeta, locales, type Locale, type Messages } from '@/lib/i18n'
 
 const serviceIcons: LucideIcon[] = [ShoppingBag, Store, Ship, Waves, Wrench, Building2]
@@ -428,6 +430,7 @@ function Footer({ locale, t }: { locale: Locale; t: Messages }) {
           <div className="footer-brand"><Image src="/brand/logo.png" alt="Boat Net" width={210} height={100} /><p>{t.footer.tagline}</p><strong>{t.footer.note}</strong></div>
           <div><h3>{t.footer.explore}</h3><a href="#explore">{t.footer.links[0]}</a><a href="#how">{t.footer.links[1]}</a><a href="#trust">{t.footer.links[2]}</a><a href="#partners">{t.footer.links[3]}</a></div>
           <div><h3>{t.footer.company}</h3><a href="#app">{t.footer.app}</a><a href="#top">{t.footer.about}</a><a href="#faq">{t.footer.faq}</a><a href="#partner-form">{t.footer.partner}</a></div>
+          <div><h3>{legalNav[locale].heading}</h3>{legalSlugs.map((slug) => (<Link key={slug} href={`/${locale}/${slug}`}>{legalNav[locale].items[slug]}</Link>))}</div>
           <div><h3>{t.footer.contact}</h3><a href="mailto:contato@boatnet.com.br"><Mail size={15} />contato@boatnet.com.br</a><a href="https://www.instagram.com/boatnet/" target="_blank" rel="noreferrer"><Instagram size={15} />Instagram</a><a href="https://www.linkedin.com/company/boat-net/" target="_blank" rel="noreferrer"><Linkedin size={15} />LinkedIn</a></div>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Boat Net. {t.footer.rights}</span><LanguageSelector locale={locale} label={t.a11y.language} /></div>
