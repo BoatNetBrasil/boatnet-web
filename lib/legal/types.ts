@@ -1,4 +1,4 @@
-import type { Locale } from './i18n'
+import type { Locale } from '../i18n'
 
 export const legalSlugs = ['privacidade', 'termos', 'suporte', 'excluir-conta'] as const
 export type LegalSlug = (typeof legalSlugs)[number]
