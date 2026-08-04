@@ -97,7 +97,7 @@ const messages = {
       success: 'Recebemos seus dados. Nossa equipe entrará em contato por e-mail.', demo: 'Teste local concluído. Configure a tabela AWS antes de publicar.',
       error: 'Não foi possível enviar agora. Tente novamente.', required: 'Preencha os campos obrigatórios.', select: 'Selecione',
       segments: ['Passeios e turismo', 'Aluguel / day-use', 'Compra e venda', 'Serviços e documentos', 'Marina e vagas', 'Outro'],
-      countries: ['Brasil', 'Reino Unido', 'Portugal', 'Espanha', 'França', 'Alemanha', 'Rússia', 'Outro país']
+      countries: ['Brasil', 'Outro país']
     },
     faq: {
       eyebrow: 'Perguntas frequentes', title: 'O essencial, sem letras miúdas.',
@@ -174,7 +174,7 @@ const messages = {
       consent: 'I agree to be contacted by Boat Net about this request.', submit: 'Submit for review', sending: 'Sending…', success: 'We received your details. Our team will contact you by email.',
       demo: 'Local test completed. Configure the AWS table before publishing.', error: 'Unable to submit right now. Please try again.', required: 'Complete the required fields.', select: 'Select',
       segments: ['Tours and tourism', 'Charter / day use', 'Buying and selling', 'Services and documents', 'Marina and berths', 'Other'],
-      countries: ['Brazil', 'United Kingdom', 'Portugal', 'Spain', 'France', 'Germany', 'Russia', 'Another country']
+      countries: ['Brazil', 'Another country']
     },
     faq: {
       eyebrow: 'Frequently asked questions', title: 'What matters, without the fine print.',
@@ -245,7 +245,7 @@ const messages = {
       taxId: 'Empresa / identificación fiscal', setup: 'Empresa en constitución', segment: 'Segmento principal', website: 'Web o red social', message: 'Cuéntanos sobre tu operación',
       consent: 'Acepto que Boat Net me contacte sobre esta solicitud.', submit: 'Enviar para análisis', sending: 'Enviando…', success: 'Recibimos tus datos. Nuestro equipo te contactará por correo.',
       demo: 'Prueba local completada. Configura la tabla AWS antes de publicar.', error: 'No se pudo enviar ahora. Inténtalo de nuevo.', required: 'Completa los campos obligatorios.', select: 'Seleccionar',
-      segments: ['Paseos y turismo', 'Alquiler / day-use', 'Compra y venta', 'Servicios y documentos', 'Marina y amarres', 'Otro'], countries: ['Brasil', 'Reino Unido', 'Portugal', 'España', 'Francia', 'Alemania', 'Rusia', 'Otro país']
+      segments: ['Paseos y turismo', 'Alquiler / day-use', 'Compra y venta', 'Servicios y documentos', 'Marina y amarres', 'Otro'], countries: ['Brasil', 'Otro país']
     },
     faq: {
       eyebrow: 'Preguntas frecuentes', title: 'Lo esencial, sin letra pequeña.',
@@ -313,7 +313,7 @@ const messages = {
       taxId: 'Entreprise / identifiant fiscal', setup: 'Entreprise en création', segment: 'Activité principale', website: 'Site ou réseau social', message: 'Parlez-nous de votre activité',
       consent: 'J’accepte d’être contacté par Boat Net au sujet de cette demande.', submit: 'Envoyer pour étude', sending: 'Envoi…', success: 'Nous avons reçu vos informations. Notre équipe vous contactera par e-mail.',
       demo: 'Test local terminé. Configurez la table AWS avant publication.', error: 'Envoi impossible pour le moment. Réessayez.', required: 'Complétez les champs obligatoires.', select: 'Sélectionner',
-      segments: ['Sorties et tourisme', 'Location / journée', 'Achat et vente', 'Services et documents', 'Marina et places', 'Autre'], countries: ['Brésil', 'Royaume-Uni', 'Portugal', 'Espagne', 'France', 'Allemagne', 'Russie', 'Autre pays']
+      segments: ['Sorties et tourisme', 'Location / journée', 'Achat et vente', 'Services et documents', 'Marina et places', 'Autre'], countries: ['Brésil', 'Autre pays']
     },
     faq: {
       eyebrow: 'Questions fréquentes', title: 'L’essentiel, sans petits caractères.',
@@ -381,7 +381,7 @@ const messages = {
       taxId: 'Unternehmens- / Steuer-ID', setup: 'Unternehmen in Gründung', segment: 'Hauptbereich', website: 'Website oder Social Media', message: 'Beschreiben Sie Ihren Betrieb',
       consent: 'Ich stimme zu, dass Boat Net mich zu dieser Anfrage kontaktiert.', submit: 'Zur Prüfung senden', sending: 'Wird gesendet…', success: 'Wir haben Ihre Daten erhalten. Unser Team meldet sich per E-Mail.',
       demo: 'Lokaler Test abgeschlossen. Konfigurieren Sie vor der Veröffentlichung die AWS-Tabelle.', error: 'Senden derzeit nicht möglich. Bitte erneut versuchen.', required: 'Füllen Sie die Pflichtfelder aus.', select: 'Auswählen',
-      segments: ['Ausflüge und Tourismus', 'Charter / Tagesmiete', 'Kauf und Verkauf', 'Services und Dokumente', 'Marina und Liegeplätze', 'Sonstiges'], countries: ['Brasilien', 'Vereinigtes Königreich', 'Portugal', 'Spanien', 'Frankreich', 'Deutschland', 'Russland', 'Anderes Land']
+      segments: ['Ausflüge und Tourismus', 'Charter / Tagesmiete', 'Kauf und Verkauf', 'Services und Dokumente', 'Marina und Liegeplätze', 'Sonstiges'], countries: ['Brasilien', 'Anderes Land']
     },
     faq: {
       eyebrow: 'Häufige Fragen', title: 'Das Wesentliche, ohne Kleingedrucktes.',
@@ -449,7 +449,7 @@ const messages = {
       taxId: 'Регистрационный / налоговый номер', setup: 'Компания регистрируется', segment: 'Основное направление', website: 'Сайт или соцсеть', message: 'Расскажите о своей работе',
       consent: 'Я согласен(-на), чтобы Boat Net связалась со мной по этому запросу.', submit: 'Отправить на рассмотрение', sending: 'Отправка…', success: 'Данные получены. Команда свяжется с вами по электронной почте.',
       demo: 'Локальная проверка завершена. Перед публикацией настройте таблицу AWS.', error: 'Сейчас отправить не удалось. Попробуйте ещё раз.', required: 'Заполните обязательные поля.', select: 'Выберите',
-      segments: ['Прогулки и туризм', 'Аренда / day-use', 'Покупка и продажа', 'Услуги и документы', 'Марина и стоянки', 'Другое'], countries: ['Бразилия', 'Великобритания', 'Португалия', 'Испания', 'Франция', 'Германия', 'Россия', 'Другая страна']
+      segments: ['Прогулки и туризм', 'Аренда / day-use', 'Покупка и продажа', 'Услуги и документы', 'Марина и стоянки', 'Другое'], countries: ['Бразилия', 'Другая страна']
     },
     faq: {
       eyebrow: 'Частые вопросы', title: 'Главное — без мелкого шрифта.',
