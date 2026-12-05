@@ -1,6 +1,5 @@
-import { pt } from './pt'
 import type { LegalBundle, LegalDoc } from './types'
-import { COMPANY_ADDRESS, COMPANY_NAME, LEGAL_EMAIL } from './types'
+import { COMPANY_ADDRESS, COMPANY_CNPJ, COMPANY_NAME, LEGAL_EMAIL } from './types'
 
 const confidentialite: LegalDoc = {
   slug: 'privacidade',
@@ -12,6 +11,7 @@ const confidentialite: LegalDoc = {
   blocks: [
     { t: 'h2', x: 'Qui nous sommes' },
     { t: 'p', x: `${COMPANY_NAME}, sise ${COMPANY_ADDRESS}, Brésil, est responsable du traitement des données personnelles dans l’application et sur ce site, conformément à la loi générale brésilienne de protection des données (loi 13.709/2018, « LGPD »).` },
+    { t: 'p', x: `<strong>Immatriculation de l’entreprise :</strong> CNPJ ${COMPANY_CNPJ}. <strong>Canal confidentialité (délégué) :</strong> <a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>, objet « Confidentialité ». En tant qu’agent de traitement de petite taille (Résolution ANPD 2/2022), nous maintenons ce canal pour répondre aux personnes concernées.` },
     { t: 'p', x: `Pour toute question relative aux données personnelles, écrivez à <a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>.` },
 
     { t: 'h2', x: 'Quelles données nous collectons' },
@@ -25,6 +25,7 @@ const confidentialite: LegalDoc = {
       'Messages envoyés via le chat d’assistance de l’application.',
       'Photos, descriptions et conditions des annonces, si vous êtes partenaire.'
     ] },
+    { t: 'ul', x: [`CPF (identifiant fiscal brésilien), lors du paiement, pour identifier le payeur et prévenir la fraude.`, `Les signalements et blocages que vous effectuez.`] },
     { t: 'h3', x: 'Données collectées automatiquement' },
     { t: 'ul', x: [
       'Localisation approximative, uniquement lorsque vous l’autorisez, pour afficher les offres proches.',
@@ -112,115 +113,150 @@ const confidentialite: LegalDoc = {
 
 const conditions: LegalDoc = {
   slug: 'termos',
-  title: 'Conditions d’utilisation',
-  intro:
-    'En utilisant l’application ou le site Boat Net, vous acceptez ces Conditions. Elles expliquent ce que fait la plateforme, de quoi chaque partie est responsable, et comment fonctionnent les commandes, les paiements et les annulations.',
-  seoTitle: 'Conditions d’utilisation | Boat Net',
-  seoDescription: 'Conditions de la plateforme Boat Net : intermédiation, commandes, paiements, annulation et responsabilités.',
+  title: `Conditions d’utilisation`,
+  intro: `En utilisant l’application ou le site Boat Net, vous acceptez ces Conditions. Elles expliquent ce que fait la plateforme, comment fonctionnent les demandes, les paiements et les annulations, et ce qui incombe à chaque partie.`,
+  seoTitle: `Conditions d’utilisation | Boat Net`,
+  seoDescription: `Conditions d’utilisation de Boat Net : intermédiation, demandes, paiement, commission, annulation, vente de bateaux et responsabilités.`,
   blocks: [
-    { t: 'h2', x: '1. Ce qu’est Boat Net' },
-    { t: 'p', x: `Boat Net est une <strong>plateforme d’intermédiation</strong> exploitée par ${COMPANY_NAME}. Nous mettons en relation des personnes intéressées par des bateaux, des sorties, des services nautiques et des places de port avec des partenaires qui proposent ces produits et services.` },
-    { t: 'note', x: 'Boat Net n’est pas propriétaire des bateaux, n’exploite pas de sorties et n’exécute pas de services nautiques. C’est le partenaire qui fournit la prestation. Boat Net fournit l’environnement numérique, le processus de vérification, le moyen de paiement et l’assistance.' },
-
-    { t: 'h2', x: '2. Qui peut l’utiliser' },
-    { t: 'p', x: 'Vous devez avoir 18 ans ou plus et la pleine capacité juridique. Les partenaires doivent disposer d’une immatriculation d’entreprise active ou d’une licence professionnelle compatible avec l’activité proposée, ainsi que des licences exigées par la législation maritime brésilienne.' },
-
-    { t: 'h2', x: '3. Votre compte' },
-    { t: 'p', x: 'Vous êtes responsable de la sécurité de vos identifiants et de toute activité effectuée depuis votre compte. Fournissez des informations exactes et tenez-les à jour.' },
-    { t: 'p', x: 'Nous pouvons suspendre ou clôturer les comptes comportant de fausses informations, des signes d’usage frauduleux ou une violation de ces Conditions.' },
-
-    { t: 'h2', x: '4. Partenaires vérifiés' },
-    { t: 'p', x: 'Le badge de partenaire vérifié signifie que nous avons examiné les documents fournis par le partenaire et qu’ils étaient en règle au moment de l’examen.' },
-    { t: 'note', x: 'La vérification confirme l’identité et la conformité documentaire. Elle ne garantit ni la qualité, ni la disponibilité, ni l’adéquation du service à vos attentes.' },
-
-    { t: 'h2', x: '5. Comment fonctionne une commande' },
+    { t: 'h2', x: `1. Qui sommes-nous` },
+    { t: 'p', x: `Boat Net est exploitée par ${COMPANY_NAME}, CNPJ ${COMPANY_CNPJ}, dont le siège est situé ${COMPANY_ADDRESS}, Brésil. En créant un compte ou en utilisant l’application et ce site, vous déclarez avoir lu et accepté ces Conditions et la <a href="./privacidade">Politique de confidentialité</a>.` },
+    { t: 'h2', x: `2. Ce qu’est Boat Net` },
+    { t: 'p', x: `Boat Net est une <strong>plateforme d’intermédiation</strong> qui met en relation des personnes avec des partenaires du secteur nautique : marinas, organisateurs de sorties, loueurs de bateaux, prestataires de services nautiques et vendeurs de bateaux. Les catégories sont : location de bateaux, sorties et tourisme, services nautiques, places de port et achat-vente.` },
+    { t: 'note', x: `Boat Net n’est pas propriétaire des bateaux, ne fournit pas les services proposés et n’est pas partie au contrat de vente des bateaux. Chaque service est exécuté par le partenaire identifié dans l’annonce et dans la commande.` },
+    { t: 'h2', x: `3. Qui peut l’utiliser` },
+    { t: 'ul', x: [
+      `Les personnes âgées de 18 ans ou plus ayant la pleine capacité juridique.`,
+      `Les partenaires qui reçoivent des paiements via l’application doivent disposer d’un enregistrement d’entreprise brésilien actif (CNPJ ou MEI), fournir les documents demandés pour la vérification et accepter les <a href="./parceiros">Conditions Partenaires</a>.`
+    ] },
+    { t: 'h2', x: `4. Votre compte` },
+    { t: 'p', x: `Vous êtes responsable des informations fournies et de la sécurité de vos identifiants. Prévenez-nous via le Support si vous soupçonnez une utilisation abusive. Nous pouvons suspendre ou clôturer les comptes comportant de fausses informations, une fraude ou une violation de ces Conditions.` },
+    { t: 'h2', x: `5. Fonctionnement d’une commande (location, sortie, service et place de port)` },
     { t: 'ol', x: [
-      'Vous choisissez une offre et passez une commande.',
-      'Le partenaire accepte ou refuse.',
-      'Une fois acceptée, le paiement est traité.',
-      'Le service est exécuté selon les conditions indiquées dans l’offre.',
-      'Une fois exécuté, la commande est clôturée.'
+      `Vous choisissez l’offre, le jour et l’heure de début. Tous les horaires sont à l’<strong>heure de Brasília</strong>.`,
+      `La commande est <strong>« En attente du partenaire »</strong>. Le partenaire peut l’accepter ou la refuser (par exemple pour indisponibilité ou mauvais temps). En cas de refus, rien n’est facturé.`,
+      `Une fois acceptée, le bouton <strong>Payer</strong> apparaît. Avant le paiement, l’application affiche un récapitulatif : service, partenaire, date, montant total et politique d’annulation.`,
+      `Le paiement est débité <strong>immédiatement</strong> et la commande passe à <strong>« Confirmée »</strong>.`,
+      `Après le service, le partenaire marque la commande comme <strong>« Terminée »</strong>.`
     ] },
-    { t: 'p', x: 'Les conditions propres à chaque offre — date, horaire, durée, éléments inclus, nombre de personnes, point de rendez-vous et règles d’annulation — sont fixées par le partenaire et affichées avant votre confirmation.' },
-
-    { t: 'h2', x: '6. Paiements' },
-    { t: 'p', x: 'Les paiements sont traités par <strong>Stripe</strong>. Boat Net ne conserve pas les données complètes de carte.' },
-    { t: 'p', x: 'En confirmant une commande, vous autorisez le prélèvement du montant total affiché. Dans certains parcours, le montant est autorisé au moment de la commande et capturé seulement lorsque le partenaire confirme la prestation.' },
-    { t: 'p', x: 'Les moyens de paiement acceptés sont indiqués dans l’application et peuvent varier selon le type de service.' },
-
-    { t: 'h2', x: '7. Rémunération de Boat Net' },
-    { t: 'p', x: 'Boat Net perçoit des <strong>frais d’intermédiation</strong> sur les transactions réalisées via la plateforme. Le pourcentage varie selon le type de service, la catégorie de l’offre et les conditions convenues avec chaque partenaire.' },
-    { t: 'note', x: 'Le montant exact que vous payez est toujours affiché de façon détaillée avant la confirmation de la commande. Vous n’êtes jamais facturé d’un montant que vous n’avez pas vu et confirmé au préalable.' },
-    { t: 'p', x: 'Pour les partenaires, les conditions commerciales applicables — pourcentages, délais de reversement et éventuels frais fixes — figurent dans le contrat de partenariat signé avec Boat Net.' },
-
-    { t: 'h2', x: '8. Annulation et remboursement' },
-    { t: 'p', x: 'Les règles d’annulation de chaque offre sont fixées par le partenaire et indiquées avant la réservation. Lisez-les avant de confirmer.' },
-    { t: 'h3', x: 'Droit de rétractation' },
-    { t: 'p', x: 'Conformément à l’article 49 du Code de la consommation brésilien, vous pouvez renoncer à la réservation dans un délai de 7 jours calendaires à compter de l’achat, à condition que le service n’ait pas encore été fourni.' },
-    { t: 'h3', x: 'Remboursements' },
-    { t: 'p', x: 'Les remboursements approuvés sont effectués sur le moyen de paiement d’origine. Le délai de crédit dépend de l’émetteur de la carte et échappe au contrôle de Boat Net.' },
-    { t: 'h3', x: 'Absence' },
-    { t: 'p', x: 'En cas d’absence de l’une des parties au lieu et à l’heure convenus, les conditions indiquées dans l’offre au moment de la réservation s’appliquent.' },
-    { t: 'h3', x: 'Annulation par le partenaire' },
-    { t: 'p', x: 'Si le partenaire annule un service déjà payé, vous avez droit au remboursement intégral du montant versé, sans préjudice des autres droits prévus par la loi.' },
-
-    { t: 'h2', x: '9. Litiges' },
-    { t: 'p', x: 'Si quelque chose ne se déroule pas comme convenu, ouvrez une conversation d’assistance depuis la commande elle-même dans l’application. Boat Net interviendra comme médiateur entre vous et le partenaire, avec accès à l’historique.' },
-    { t: 'p', x: 'La médiation de Boat Net ne prive pas de votre droit de saisir les organismes de protection des consommateurs ou les tribunaux.' },
-
-    { t: 'h2', x: '10. Responsabilités' },
-    { t: 'h3', x: 'De Boat Net' },
+    { t: 'p', x: `Les éléments non inclus dans le prix (par exemple un skipper, du carburant supplémentaire ou les consommations à bord) sont indiqués dans l’annonce ou la commande et convenus directement avec le partenaire dans la messagerie de la commande. Si une commande n’est pas payée avant la date du service, elle expire et rien n’est facturé.` },
+    { t: 'h2', x: `6. Prix et paiement` },
     { t: 'ul', x: [
-      'Maintenir la plateforme disponible et fonctionnelle.',
-      'Traiter les paiements en toute sécurité.',
-      'Vérifier les documents fournis par les partenaires.',
-      'Fournir l’assistance et assurer la médiation des litiges.',
-      'Traiter vos données conformément à la Politique de confidentialité.'
+      `Le prix est fixé par le partenaire et calculé par notre serveur. <strong>Le montant affiché avant le paiement est le montant débité.</strong>`,
+      `<strong>Vous ne payez aucuns frais de service à Boat Net.</strong>`,
+      `Les paiements sont traités par <strong>Stripe</strong>, établissement de paiement. Boat Net ne conserve pas le numéro de votre carte. Le débit apparaît sur votre relevé sous le nom <strong>BOAT NET</strong>.`,
+      `Pour le moment, les paiements dans l’application se font par carte de crédit.`
     ] },
-    { t: 'h3', x: 'Du partenaire' },
+    { t: 'h2', x: `7. Rémunération de Boat Net` },
+    { t: 'p', x: `Boat Net est rémunérée par ses partenaires : <strong>10 %</strong> du montant des commandes de location, sortie, tourisme, services et places de port ; et <strong>1 %</strong> du prix de vente pour les ventes de bateaux conclues à partir d’un contact établi via la plateforme, payé par le vendeur en dehors de l’application. Les clients et acheteurs ne paient aucune commission.` },
+    { t: 'h2', x: `8. Annulation et remboursement` },
+    { t: 'h3', x: `Annulation par le client après paiement` },
+    { t: 'table', head: [`Quand vous annulez`, `Remboursement`], rows: [
+      [`Dans les 7 jours suivant le paiement, si le service n’a pas encore eu lieu (droit de rétractation, art. 49 du Code de défense du consommateur brésilien)`, `<strong>100 %</strong>`],
+      [`7 jours ou plus avant la date du service`, `<strong>100 %</strong>`],
+      [`Entre 7 jours et 48 heures avant`, `<strong>50 %</strong>`],
+      [`Moins de 48 heures avant, ou absence`, `<strong>Aucun remboursement</strong>`]
+    ] },
+    { t: 'p', x: `<strong>Annulation par le partenaire, pour mauvais temps, sur ordre de la Marine brésilienne ou par Boat Net :</strong> remboursement de 100 %.` },
     { t: 'ul', x: [
-      'Fournir le service tel qu’annoncé.',
-      'Tenir à jour les documents, licences et assurances exigés par la législation maritime.',
-      'Garantir des conditions adéquates de sécurité et d’entretien des bateaux et équipements.',
-      'Respecter les règles de l’autorité maritime.',
-      'Fournir des informations exactes dans les annonces.'
+      `Avant le paiement, vous pouvez annuler la demande à tout moment, sans frais.`,
+      `L’application indique le montant remboursé avant que vous ne confirmiez l’annulation.`,
+      `Le remboursement est effectué automatiquement sur la carte utilisée pour le paiement. Le délai d’apparition sur votre relevé dépend de votre banque.`
     ] },
-    { t: 'h3', x: 'La vôtre' },
+    { t: 'h2', x: `9. Achat et vente de bateaux` },
+    { t: 'p', x: `Sur les annonces de vente, vous envoyez une <strong>demande d’achat</strong>. Il n’y a pas de paiement dans l’application. La négociation, la visite, l’expertise, les documents (comme l’immatriculation auprès de la Capitainerie) et le paiement se font directement entre acheteur et vendeur.` },
+    { t: 'note', x: `Boat Net ne garantit ni l’état, ni les documents, ni la propriété du bateau. Nous recommandons une expertise professionnelle et la vérification des documents avant tout paiement.` },
+    { t: 'h2', x: `10. Partenaires vérifiés` },
+    { t: 'p', x: `Le badge vérifié indique que nous avons examiné les documents du partenaire et qu’ils étaient en règle au moment de l’examen. Ce n’est pas une garantie de qualité ni d’adéquation du service à vos attentes.` },
+    { t: 'h2', x: `11. Sécurité et responsabilités` },
+    { t: 'h3', x: `Le partenaire` },
     { t: 'ul', x: [
-      'Fournir des informations exactes.',
-      'Vous présenter au lieu et à l’heure convenus.',
-      'Suivre les consignes de sécurité du partenaire et de l’équipage.',
-      'Utiliser la plateforme de bonne foi et conformément à la loi.'
+      `Exécute le service tel qu’annoncé.`,
+      `Maintient le bateau et ses documents à jour, un pilote habilité, les équipements de sécurité et l’assurance lorsqu’elle est exigée.`,
+      `Respecte les règles de l’Autorité maritime.`
     ] },
-    { t: 'p', x: 'Boat Net n’est pas responsable des dommages résultant de l’exécution du service par le partenaire, sauf dans les cas de responsabilité prévus par la loi, notamment le Code de la consommation, et sans préjudice de la médiation des litiges.' },
+    { t: 'h3', x: `Vous` },
+    { t: 'ul', x: [
+      `Suivez les consignes de sécurité du partenaire et de l’équipage, respectez la capacité maximale et portez un gilet lorsque cela est demandé.`,
+      `Présentez-vous à l’heure et au lieu convenus et utilisez la plateforme de bonne foi.`
+    ] },
+    { t: 'h3', x: `Boat Net` },
+    { t: 'p', x: `Vérifie les documents des partenaires avant de débloquer les versements, offre un paiement protégé, un support et une médiation dans l’application, et répond dans les limites du Code de défense du consommateur brésilien.` },
+    { t: 'h2', x: `12. Contenu, signalements et blocage` },
+    { t: 'p', x: `Celui qui publie des annonces, des photos et des messages en est responsable. Un contenu faux, illégal, offensant ou trompeur peut être supprimé et le compte suspendu. Vous pouvez <strong>signaler</strong> des annonces et des messages et <strong>bloquer</strong> des utilisateurs directement dans l’application ; nous examinons les signalements et prenons des mesures.` },
+    { t: 'h2', x: `13. Ce qui est interdit` },
+    { t: 'p', x: `Utiliser l’application à des fins de fraude ; publier de fausses informations ; régler en dehors de la plateforme des commandes commencées dans l’application ; harceler ou offenser autrui ; extraire des données de manière automatisée ; enfreindre la loi ou les droits de tiers.` },
+    { t: 'h2', x: `14. Support et réclamations` },
+    { t: 'p', x: `Le support est assuré dans la <strong>messagerie Support</strong> de l’application (Profil → Support) et par e-mail à <a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>. Nous répondons sous 5 jours. Voir la page <a href="./suporte">Assistance</a>.` },
+    { t: 'h2', x: `15. Clôturer votre compte` },
+    { t: 'p', x: `Vous pouvez demander la suppression de votre compte à tout moment dans <strong>Profil → Confidentialité → Demander la suppression du compte</strong> (« Solicitar exclusão da conta »), après avoir terminé ou annulé les commandes en cours. Voir <a href="./excluir-conta">Supprimer mon compte</a>.` },
+    { t: 'h2', x: `16. Disponibilité` },
+    { t: 'p', x: `Nous faisons en sorte que la plateforme reste disponible, mais elle peut être indisponible en raison de maintenance, de pannes techniques ou d’événements indépendants de notre volonté.` },
+    { t: 'h2', x: `17. Modifications` },
+    { t: 'p', x: `Nous pouvons mettre à jour ces Conditions. Les changements importants seront annoncés dans l’application au moins 15 jours à l’avance.` },
+    { t: 'h2', x: `18. Droit applicable et juridiction` },
+    { t: 'p', x: `Le droit brésilien s’applique. Les tribunaux de São Paulo/SP sont compétents, sans préjudice du droit du consommateur d’agir devant le tribunal de son domicile.` },
+    { t: 'h2', x: `19. Contact` },
+    { t: 'p', x: `${COMPANY_NAME} · CNPJ ${COMPANY_CNPJ}<br>${COMPANY_ADDRESS}<br><a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>` }
+  ]
+}
 
-    { t: 'h2', x: '11. Contenu publié' },
-    { t: 'p', x: 'Les partenaires sont responsables du contenu de leurs annonces. En publiant, le partenaire déclare détenir les droits sur les images et informations et autorise Boat Net à les afficher sur la plateforme et dans ses supports de communication.' },
-    { t: 'p', x: 'Nous pouvons retirer, sans préavis, tout contenu illicite, trompeur, offensant, portant atteinte aux droits de tiers ou contraire à ces Conditions.' },
-
-    { t: 'h2', x: '12. Usage abusif' },
-    { t: 'p', x: 'Il est interdit d’utiliser la plateforme pour : contourner le processus de paiement, réserver hors plateforme des services découverts par son intermédiaire, publier de fausses informations, discriminer, harceler d’autres utilisateurs, extraire des données de façon automatisée ou tenter de compromettre la sécurité du système.' },
-
-    { t: 'h2', x: '13. Assistance' },
-    { t: 'p', x: 'L’assistance Boat Net se fait <strong>dans l’application</strong>, via notre propre chat, qui conserve le contexte et l’historique de votre parcours. Voir la page <a href="./suporte">Assistance</a>.' },
-
-    { t: 'h2', x: '14. Clôture du compte' },
-    { t: 'p', x: 'Vous pouvez clôturer votre compte à tout moment dans l’application. Les commandes en cours doivent d’abord être finalisées ou annulées. Voir <a href="./excluir-conta">Supprimer mon compte</a>.' },
-    { t: 'p', x: 'Nous pouvons clôturer les comptes qui enfreignent ces Conditions, avec préavis lorsque cela est possible.' },
-
-    { t: 'h2', x: '15. Disponibilité' },
-    { t: 'p', x: 'Nous œuvrons à maintenir la plateforme disponible, mais elle peut être indisponible pour maintenance, défaillance technique ou événement hors de notre contrôle. Nous ne garantissons pas une disponibilité ininterrompue.' },
-
-    { t: 'h2', x: '16. Modifications de ces Conditions' },
-    { t: 'p', x: 'Nous pouvons modifier ces Conditions. Les changements importants seront communiqués au moins 15 jours à l’avance dans l’application ou par e-mail. La poursuite de l’utilisation après ce délai vaut acceptation de la nouvelle version.' },
-
-    { t: 'h2', x: '17. Droit applicable et juridiction' },
-    { t: 'p', x: 'Ces Conditions sont régies par le droit brésilien. Le for de la comarca de São Paulo/SP est désigné pour trancher les litiges, sans préjudice du droit du consommateur d’agir devant le tribunal de son domicile.' },
-
-    { t: 'h2', x: '18. Contact' },
+const partnerTerms: LegalDoc = {
+  slug: 'parceiros',
+  title: `Conditions Partenaires`,
+  intro: `Conditions applicables aux marinas, organisateurs de sorties, loueurs, prestataires de services nautiques et vendeurs qui proposent leurs services via Boat Net. L’acceptation se fait dans l’application, lors de l’inscription en tant que partenaire.`,
+  seoTitle: `Conditions Partenaires | Boat Net`,
+  seoDescription: `Règles pour les partenaires Boat Net : exigences, annonces, commission de 10 % et 1 %, versements, annulations, factures et responsabilités.`,
+  blocks: [
+    { t: 'h2', x: `1. Parties et objet` },
+    { t: 'p', x: `Les présentes Conditions sont conclues entre ${COMPANY_NAME}, CNPJ ${COMPANY_CNPJ} (« Boat Net ») et le partenaire identifié lors de l’inscription (« Partenaire »). L’objet est l’<strong>intermédiation rémunérée</strong> : Boat Net promeut les offres du Partenaire, reçoit les commandes et les paiements des clients et reverse les montants au Partenaire. Le Partenaire exécute le service et en est responsable. Ces Conditions complètent les <a href="./termos">Conditions d’utilisation</a>.` },
+    { t: 'h2', x: `2. Exigences pour le Partenaire` },
+    { t: 'ul', x: [
+      `CNPJ ou MEI actif, avec une activité compatible.`,
+      `Bateaux immatriculés auprès de la Capitainerie, documents à jour, pilote habilité, équipements de sécurité et assurance lorsqu’elle est exigée.`,
+      `Inscription au Cadastur (ministère du Tourisme brésilien) lorsque l’activité l’exige (sorties et tourisme).`,
+      `Compte bancaire ou clé Pix au nom du Partenaire lui-même pour recevoir les versements.`,
+      `Maintenir tout ce qui précède valide pendant le partenariat et informer Boat Net de tout changement.`
+    ] },
+    { t: 'h2', x: `3. Annonces, prix et disponibilité` },
+    { t: 'ul', x: [
+      `Le Partenaire fixe les prix, conditions et informations de l’annonce et garantit leur exactitude. Les éléments non inclus dans le prix doivent être décrits.`,
+      `Le Partenaire doit accepter ou refuser chaque demande rapidement et refuser lorsqu’il n’est pas disponible.`,
+      `Boat Net peut réviser, suspendre ou supprimer des annonces et suspendre des comptes en cas d’informations fausses, de signalement fondé, de plaintes répétées ou de violation des présentes Conditions.`
+    ] },
+    { t: 'h2', x: `4. Commission` },
+    { t: 'ul', x: [
+      `<strong>10 %</strong> du montant de chaque commande de location, sortie, tourisme, service ou place de port payée via l’application. Les frais du moyen de paiement sont inclus dans ces 10 %.`,
+      `<strong>1 %</strong> du prix de vente d’un bateau vendu à un acheteur présenté par Boat Net, payé par le vendeur en dehors de l’application (Pix ou boleto, contre facture de Boat Net) dans les 5 jours ouvrables suivant la signature du contrat de vente. La commission est due même si l’affaire est conclue directement entre les parties dans les 12 mois suivant la présentation de l’acheteur par Boat Net (art. 725 et 727 du Code civil brésilien). Le Partenaire doit indiquer dans l’application « Affaire conclue » ou « Non conclue ».`
+    ] },
+    { t: 'h2', x: `5. Versements` },
+    { t: 'ul', x: [
+      `Le montant de la commande, déduction faite de la commission, devient disponible <strong>7 jours après</strong> que la commande a été marquée comme Terminée, en l’absence de remboursement ou de litige en cours. D’ici là, il apparaît dans le tableau de bord comme « À recevoir ».`,
+      `Le versement est effectué dans les <strong>30 jours</strong> suivant la fin du service, par virement sur le compte du Partenaire.`,
+      `En cas d’annulation tardive par le client (remboursement de 50 % ou aucun remboursement), le montant retenu est versé au Partenaire, déduction faite de la commission, selon les mêmes règles.`
+    ] },
+    { t: 'h2', x: `6. Annulations par le Partenaire` },
+    { t: 'ul', x: [
+      `Si le Partenaire annule une commande payée pour des raisons qui lui sont propres (indisponibilité, problème sur le bateau, désistement), le client est remboursé à 100 % et les frais du moyen de paiement de cette transaction peuvent être déduits des versements futurs.`,
+      `Une annulation pour mauvais temps ou sur ordre de l’Autorité maritime n’entraîne aucune déduction.`,
+      `Des annulations répétées peuvent entraîner la suspension du compte.`
+    ] },
+    { t: 'h2', x: `7. Factures et impôts` },
+    { t: 'p', x: `Le Partenaire émet la facture du service au client pour le montant total de la commande. Boat Net n’émet de facture que pour sa commission. Chaque partie est responsable de ses propres impôts.` },
+    { t: 'h2', x: `8. Responsabilité et droit de recours` },
+    { t: 'p', x: `Le Partenaire est responsable de l’exécution du service, de la sécurité à bord et des dommages causés aux clients ou aux tiers. Si Boat Net est condamnée ou doit indemniser quelqu’un en raison d’une défaillance du Partenaire, le Partenaire remboursera Boat Net, qui pourra déduire le montant des versements futurs.` },
+    { t: 'h2', x: `9. Conduite` },
+    { t: 'p', x: `Il est interdit de régler en dehors de l’application des commandes commencées dans l’application, de demander les données de carte du client, de publier un contenu faux ou appartenant à des tiers sans autorisation, de discriminer des clients et d’enfreindre les règles de sécurité.` },
+    { t: 'h2', x: `10. Données personnelles` },
+    { t: 'p', x: `Le Partenaire utilise les données des clients (nom, contact et détails de la commande) uniquement pour exécuter la commande, ne les partage pas avec des tiers et ne les utilise pas à des fins marketing sans le consentement du client.` },
+    { t: 'h2', x: `11. Durée et résiliation` },
+    { t: 'p', x: `Durée indéterminée. Chaque partie peut mettre fin au partenariat via l’application ou par e-mail, les obligations relatives aux commandes déjà confirmées et les commissions dues restant applicables.` },
+    { t: 'h2', x: `12. Modifications et juridiction` },
+    { t: 'p', x: `Boat Net peut mettre à jour ces Conditions avec un préavis de 15 jours. Les tribunaux de São Paulo/SP sont compétents.` },
+    { t: 'h2', x: `13. Contact` },
     { t: 'p', x: `<a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>` }
   ]
 }
+
 
 const assistance: LegalDoc = {
   slug: 'suporte',
@@ -271,10 +307,10 @@ const supprimerCompte: LegalDoc = {
     { t: 'h2', x: 'Dans l’application' },
     { t: 'ol', x: [
       'Ouvrez l’application Boat Net.',
-      'Appuyez sur <strong>Profil</strong>.',
-      'Appuyez sur <strong>Réglages</strong>.',
-      'Appuyez sur <strong>Supprimer le compte</strong>.',
-      'Confirmez la suppression.'
+      'Touchez <strong>Profil</strong>.',
+      'Touchez <strong>Confidentialité</strong>.',
+      'Touchez <strong>Demander la suppression du compte</strong> (« Solicitar exclusão da conta »).',
+      'Confirmez la demande.'
     ] },
     { t: 'p', x: 'La demande est enregistrée immédiatement et traitée sous 30 jours.' },
 
@@ -306,7 +342,7 @@ const supprimerCompte: LegalDoc = {
     { t: 'ul', x: [
       '<strong>Les commandes en cours</strong> doivent d’abord être finalisées ou annulées.',
       '<strong>Les remboursements en attente</strong> doivent être réglés au préalable, sans quoi vous pourriez avoir des difficultés à les percevoir.',
-      '<strong>Le solde du portefeuille</strong>, le cas échéant, doit être retiré au préalable.',
+      '<strong>Partenaires :</strong> les montants encore « À recevoir » continuent d’être versés selon les Conditions Partenaires.',
       '<strong>La suppression est définitive.</strong> Le compte ne peut pas être récupéré ensuite. Pour revenir, il faudra créer un nouveau compte.'
     ] },
 
@@ -330,10 +366,10 @@ export const fr: LegalBundle = {
     },
     back: 'Retour à l’accueil',
     updatedLabel: 'Dernière mise à jour',
-    updatedDate: '2 août 2026',
+    updatedDate: '5 décembre 2026',
     prevailNotice:
       'Boat Net opère au Brésil. Cette traduction est fournie à titre de commodité ; en cas de divergence, la version portugaise prévaut.',
     rights: 'Tous droits réservés.'
   },
-  docs: { privacidade: confidentialite, termos: conditions, suporte: assistance, 'excluir-conta': supprimerCompte, parceiros: pt.docs.parceiros }
+  docs: { privacidade: confidentialite, termos: conditions, suporte: assistance, 'excluir-conta': supprimerCompte, parceiros: partnerTerms }
 }

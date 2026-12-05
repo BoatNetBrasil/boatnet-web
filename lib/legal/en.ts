@@ -1,6 +1,5 @@
-import { pt } from './pt'
 import type { LegalBundle, LegalDoc } from './types'
-import { COMPANY_ADDRESS, COMPANY_NAME, LEGAL_EMAIL } from './types'
+import { COMPANY_ADDRESS, COMPANY_CNPJ, COMPANY_NAME, LEGAL_EMAIL } from './types'
 
 const privacy: LegalDoc = {
   slug: 'privacidade',
@@ -12,6 +11,7 @@ const privacy: LegalDoc = {
   blocks: [
     { t: 'h2', x: 'Who we are' },
     { t: 'p', x: `${COMPANY_NAME}, located at ${COMPANY_ADDRESS}, Brazil, is the controller of personal data processed in the app and on this website, under the Brazilian General Data Protection Law (Law 13.709/2018, "LGPD").` },
+    { t: 'p', x: `<strong>Company registration:</strong> CNPJ ${COMPANY_CNPJ}. <strong>Privacy channel (data protection officer):</strong> <a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>, subject “Privacy”. As a small-sized processing agent (ANPD Resolution 2/2022), we keep this channel to serve data subjects.` },
     { t: 'p', x: `For anything related to personal data, write to <a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>.` },
 
     { t: 'h2', x: 'What we collect' },
@@ -25,6 +25,7 @@ const privacy: LegalDoc = {
       'Messages sent through the in-app support chat.',
       'Photos, descriptions and conditions of listings, if you are a partner.'
     ] },
+    { t: 'ul', x: [`CPF (Brazilian tax ID), at payment, to identify the payer and prevent fraud.`, `Reports and blocks you submit.`] },
     { t: 'h3', x: 'Data collected automatically' },
     { t: 'ul', x: [
       'Approximate location, only when you authorise it, to show nearby offers.',
@@ -112,115 +113,150 @@ const privacy: LegalDoc = {
 
 const terms: LegalDoc = {
   slug: 'termos',
-  title: 'Terms of Use',
-  intro:
-    'By using the Boat Net app or website, you agree to these Terms. They explain what the platform does, what each party is responsible for, and how orders, payments and cancellations work.',
-  seoTitle: 'Terms of Use | Boat Net',
-  seoDescription: 'Boat Net platform terms: intermediation, orders, payments, cancellation and responsibilities.',
+  title: `Terms of Use`,
+  intro: `By using the Boat Net app or website you agree to these Terms. They explain what the platform does, how requests, payments and cancellations work, and what each party is responsible for.`,
+  seoTitle: `Terms of Use | Boat Net`,
+  seoDescription: `Boat Net terms of use: intermediation, requests, payment, commission, cancellation, boat sales and responsibilities.`,
   blocks: [
-    { t: 'h2', x: '1. What Boat Net is' },
-    { t: 'p', x: `Boat Net is an <strong>intermediation platform</strong> operated by ${COMPANY_NAME}. We connect people interested in boats, tours, nautical services and marina berths with partners who offer those products and services.` },
-    { t: 'note', x: 'Boat Net does not own boats, does not operate tours and does not perform nautical services. The partner delivers the service. Boat Net provides the digital environment, the verification process, the payment method and support.' },
-
-    { t: 'h2', x: '2. Who can use it' },
-    { t: 'p', x: 'You must be 18 or older with full legal capacity. Partners need an active company registration or professional licence compatible with the activity offered, plus the licences required by Brazilian maritime law.' },
-
-    { t: 'h2', x: '3. Your account' },
-    { t: 'p', x: 'You are responsible for keeping your credentials secure and for all activity carried out under your account. Provide accurate information and keep it up to date.' },
-    { t: 'p', x: 'We may suspend or close accounts with false information, signs of fraudulent use or breach of these Terms.' },
-
-    { t: 'h2', x: '4. Verified partners' },
-    { t: 'p', x: 'The verified partner badge means we reviewed the documents submitted by the partner and that they were in order at the time of review.' },
-    { t: 'note', x: 'Verification confirms identity and documentary compliance. It is not a guarantee of quality, availability or suitability of the service to your expectations.' },
-
-    { t: 'h2', x: '5. How an order works' },
+    { t: 'h2', x: `1. Who we are` },
+    { t: 'p', x: `Boat Net is operated by ${COMPANY_NAME}, CNPJ ${COMPANY_CNPJ}, headquartered at ${COMPANY_ADDRESS}, Brazil. By creating an account or using the app and this website, you confirm that you have read and accept these Terms and the <a href="./privacidade">Privacy Policy</a>.` },
+    { t: 'h2', x: `2. What Boat Net is` },
+    { t: 'p', x: `Boat Net is an <strong>intermediation platform</strong> that connects people with partners in the nautical market: marinas, tour operators, boat rental companies, marine service providers and sellers of boats. The categories are: boat rental, tours and tourism, marine services, marina berths, and buying and selling.` },
+    { t: 'note', x: `Boat Net does not own the boats, does not provide the advertised services and is not a party to boat purchase agreements. Each service is performed by the partner identified in the listing and in the order.` },
+    { t: 'h2', x: `3. Who can use it` },
+    { t: 'ul', x: [
+      `People aged 18 or over with full legal capacity.`,
+      `Partners who receive payments through the app must have an active Brazilian company registration (CNPJ or MEI), submit the documents requested for verification and accept the <a href="./parceiros">Partner Terms</a>.`
+    ] },
+    { t: 'h2', x: `4. Your account` },
+    { t: 'p', x: `You are responsible for the information you provide and for keeping your login secure. Let us know through Support if you suspect misuse. We may suspend or close accounts with false information, fraud or breach of these Terms.` },
+    { t: 'h2', x: `5. How an order works (rental, tour, service and berth)` },
     { t: 'ol', x: [
-      'You choose an offer and place an order.',
-      'The partner accepts or declines.',
-      'Once accepted, payment is processed.',
-      'The service is delivered under the conditions shown in the offer.',
-      'Once delivered, the order is closed.'
+      `You choose the offer, the date and the start time. All times are <strong>Brasília time</strong>.`,
+      `The order is <strong>“Waiting for partner”</strong>. The partner may accept or decline it (for example, due to unavailability or bad weather). If declined, nothing is charged.`,
+      `Once accepted, you see the <strong>Pay</strong> button. Before paying, the app shows a summary: service, partner, date, total amount and cancellation policy.`,
+      `Payment is charged <strong>immediately</strong> and the order becomes <strong>“Confirmed”</strong>.`,
+      `After the service, the partner marks the order as <strong>“Completed”</strong>.`
     ] },
-    { t: 'p', x: 'The specific conditions of each offer — date, time, duration, what is included, number of people, meeting point and cancellation rules — are set by the partner and shown before you confirm.' },
-
-    { t: 'h2', x: '6. Payments' },
-    { t: 'p', x: 'Payments are processed by <strong>Stripe</strong>. Boat Net does not store full card details.' },
-    { t: 'p', x: 'By confirming an order you authorise the charge of the total amount shown. In some flows the amount is authorised when the order is placed and captured only when the partner confirms delivery.' },
-    { t: 'p', x: 'Accepted payment methods are shown in the app and may vary by service type.' },
-
-    { t: 'h2', x: '7. How Boat Net is paid' },
-    { t: 'p', x: 'Boat Net charges an <strong>intermediation fee</strong> on transactions made through the platform. The percentage varies by service type, offer category and the terms agreed with each partner.' },
-    { t: 'note', x: 'The exact amount you pay is always shown itemised before you confirm an order. You are never charged an amount you have not seen and confirmed in advance.' },
-    { t: 'p', x: 'For partners, the applicable commercial terms — percentages, transfer schedules and any fixed fees — are set out in the partnership agreement signed with Boat Net.' },
-
-    { t: 'h2', x: '8. Cancellation and refunds' },
-    { t: 'p', x: 'Cancellation rules for each offer are set by the partner and shown before booking. Read them before confirming.' },
-    { t: 'h3', x: 'Right of withdrawal' },
-    { t: 'p', x: 'Under article 49 of the Brazilian Consumer Protection Code, you may withdraw from a booking within 7 calendar days of purchase, provided the service has not yet been delivered.' },
-    { t: 'h3', x: 'Refunds' },
-    { t: 'p', x: 'Approved refunds are processed to the original payment method. The time to credit depends on your card issuer and is outside Boat Net’s control.' },
-    { t: 'h3', x: 'No-show' },
-    { t: 'p', x: 'If either party fails to attend at the agreed time and place, the conditions shown in the offer at the time of booking apply.' },
-    { t: 'h3', x: 'Cancellation by the partner' },
-    { t: 'p', x: 'If a partner cancels a service you have already paid for, you are entitled to a full refund, without prejudice to other rights granted by law.' },
-
-    { t: 'h2', x: '9. Disputes' },
-    { t: 'p', x: 'If something does not go as agreed, open a support conversation from the order itself in the app. Boat Net will mediate between you and the partner, with access to the full history.' },
-    { t: 'p', x: 'Mediation by Boat Net does not remove your right to turn to consumer protection bodies or the courts.' },
-
-    { t: 'h2', x: '10. Responsibilities' },
-    { t: 'h3', x: 'Boat Net' },
+    { t: 'p', x: `Items not included in the order price (for example, a skipper, extra fuel or food and drinks on board) are stated in the listing or the order and agreed directly with the partner in the order chat. If an order is not paid by the service date, it expires and nothing is charged.` },
+    { t: 'h2', x: `6. Price and payment` },
     { t: 'ul', x: [
-      'Keeping the platform available and functional.',
-      'Processing payments securely.',
-      'Reviewing documents submitted by partners.',
-      'Providing support and mediating disputes.',
-      'Handling your data as described in the Privacy Policy.'
+      `The price is set by the partner and calculated by our server. <strong>The amount you see before paying is the amount charged.</strong>`,
+      `<strong>You do not pay any service fee to Boat Net.</strong>`,
+      `Payments are processed by <strong>Stripe</strong>, a payment institution. Boat Net does not store your card number. The charge appears on your statement as <strong>BOAT NET</strong>.`,
+      `At the moment, payments in the app are made by credit card.`
     ] },
-    { t: 'h3', x: 'The partner' },
+    { t: 'h2', x: `7. How Boat Net is paid` },
+    { t: 'p', x: `Boat Net is paid by its partners: <strong>10%</strong> of the value of rental, tour, tourism, service and marina berth orders; and <strong>1%</strong> of the sale price for boat sales closed from a contact made through the platform, paid by the seller outside the app. Customers and buyers pay no commission.` },
+    { t: 'h2', x: `8. Cancellation and refunds` },
+    { t: 'h3', x: `Cancellation by the customer after payment` },
+    { t: 'table', head: [`When you cancel`, `Refund`], rows: [
+      [`Within 7 days after payment, provided the service has not yet taken place (right of withdrawal, art. 49 of the Brazilian Consumer Protection Code)`, `<strong>100%</strong>`],
+      [`7 days or more before the service date`, `<strong>100%</strong>`],
+      [`Between 7 days and 48 hours before`, `<strong>50%</strong>`],
+      [`Less than 48 hours before, or no-show`, `<strong>No refund</strong>`]
+    ] },
+    { t: 'p', x: `<strong>Cancellation by the partner, due to bad weather, by order of the Brazilian Navy or by Boat Net:</strong> 100% refund.` },
     { t: 'ul', x: [
-      'Delivering the service as advertised.',
-      'Keeping documents, licences and insurance required by maritime law up to date.',
-      'Ensuring adequate safety and maintenance of boats and equipment.',
-      'Complying with maritime authority rules.',
-      'Providing truthful information in listings.'
+      `Before payment, you can cancel the request at any time at no cost.`,
+      `The app shows how much you will get back before you confirm the cancellation.`,
+      `Refunds are made automatically to the card used for payment. The time it takes to appear on your statement depends on your bank.`
     ] },
-    { t: 'h3', x: 'You' },
+    { t: 'h2', x: `9. Buying and selling boats` },
+    { t: 'p', x: `On sale listings you send a <strong>purchase request</strong>. There is no payment in the app. Negotiation, viewing, survey, documentation (such as registration with the Brazilian Harbour Master) and payment are handled directly between buyer and seller.` },
+    { t: 'note', x: `Boat Net does not guarantee the condition, documentation or ownership of the boat. We recommend a professional survey and checking the documents before any payment.` },
+    { t: 'h2', x: `10. Verified partners` },
+    { t: 'p', x: `The verified badge means we reviewed the partner's documents and they were in order at the time of review. It is not a guarantee of quality or that the service will meet your expectations.` },
+    { t: 'h2', x: `11. Safety and responsibilities` },
+    { t: 'h3', x: `The partner` },
     { t: 'ul', x: [
-      'Providing truthful information.',
-      'Attending at the agreed time and place.',
-      'Following the safety instructions of the partner and crew.',
-      'Using the platform in good faith and in accordance with the law.'
+      `Performs the service as advertised.`,
+      `Keeps the boat and its documents up to date, a licensed skipper, safety equipment and insurance where required.`,
+      `Complies with the rules of the Maritime Authority.`
     ] },
-    { t: 'p', x: 'Boat Net is not liable for damages arising from the delivery of the service by the partner, except in the cases of liability set out by law, in particular the Consumer Protection Code, and without prejudice to dispute mediation.' },
+    { t: 'h3', x: `You` },
+    { t: 'ul', x: [
+      `Follow the safety instructions of the partner and crew, respect the maximum capacity and wear a life jacket when instructed.`,
+      `Arrive at the agreed time and place and use the platform in good faith.`
+    ] },
+    { t: 'h3', x: `Boat Net` },
+    { t: 'p', x: `Verifies partners' documents before releasing payouts, provides protected payment, support and mediation in the app, and is liable within the limits of the Brazilian Consumer Protection Code.` },
+    { t: 'h2', x: `12. Content, reports and blocking` },
+    { t: 'p', x: `Whoever publishes listings, photos and messages is responsible for that content. False, illegal, offensive or misleading content may be removed and the account suspended. You can <strong>report</strong> listings and messages and <strong>block</strong> users directly in the app; we review reports and take action.` },
+    { t: 'h2', x: `13. What is not allowed` },
+    { t: 'p', x: `Using the app for fraud; publishing false information; arranging payment outside the platform for orders started in the app; harassing or offending others; scraping data; breaking the law or infringing the rights of others.` },
+    { t: 'h2', x: `14. Support and complaints` },
+    { t: 'p', x: `Support is provided in the app's <strong>Support chat</strong> (Profile → Support) and by email at <a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>. We reply within 5 days. See the <a href="./suporte">Support</a> page.` },
+    { t: 'h2', x: `15. Closing your account` },
+    { t: 'p', x: `You can request account deletion at any time in <strong>Profile → Privacy → Request account deletion</strong> (“Solicitar exclusão da conta”), after completing or cancelling any ongoing orders. See <a href="./excluir-conta">Delete my account</a>.` },
+    { t: 'h2', x: `16. Availability` },
+    { t: 'p', x: `We work to keep the platform available, but it may be unavailable due to maintenance, technical failures or events beyond our control.` },
+    { t: 'h2', x: `17. Changes` },
+    { t: 'p', x: `We may update these Terms. Material changes will be announced in the app at least 15 days in advance.` },
+    { t: 'h2', x: `18. Governing law and jurisdiction` },
+    { t: 'p', x: `These Terms are governed by Brazilian law. The courts of São Paulo/SP are chosen, without prejudice to the consumer's right to file a claim in their own place of residence.` },
+    { t: 'h2', x: `19. Contact` },
+    { t: 'p', x: `${COMPANY_NAME} · CNPJ ${COMPANY_CNPJ}<br>${COMPANY_ADDRESS}<br><a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>` }
+  ]
+}
 
-    { t: 'h2', x: '11. Published content' },
-    { t: 'p', x: 'Partners are responsible for the content of their listings. By publishing, the partner declares they hold the rights to the images and information and authorises Boat Net to display them on the platform and in platform promotional material.' },
-    { t: 'p', x: 'We may remove, without prior notice, content that is illegal, misleading, offensive, infringes third-party rights or breaches these Terms.' },
-
-    { t: 'h2', x: '12. Misuse' },
-    { t: 'p', x: 'It is prohibited to use the platform to: circumvent the payment process, book outside the platform services discovered through it, publish false information, discriminate, harass other users, scrape data automatically, or attempt to compromise system security.' },
-
-    { t: 'h2', x: '13. Support' },
-    { t: 'p', x: 'Boat Net support happens <strong>inside the app</strong>, in our own chat, which preserves the context and history of your journey. See the <a href="./suporte">Support</a> page.' },
-
-    { t: 'h2', x: '14. Closing your account' },
-    { t: 'p', x: 'You may close your account at any time in the app. Orders in progress must be completed or cancelled first. See <a href="./excluir-conta">Delete my account</a>.' },
-    { t: 'p', x: 'We may close accounts that breach these Terms, with prior notice whenever possible.' },
-
-    { t: 'h2', x: '15. Availability' },
-    { t: 'p', x: 'We work to keep the platform available, but it may be unavailable due to maintenance, technical failures or events beyond our control. We do not guarantee uninterrupted availability.' },
-
-    { t: 'h2', x: '16. Changes to these Terms' },
-    { t: 'p', x: 'We may change these Terms. Material changes will be communicated at least 15 days in advance in the app or by email. Continued use after that period means acceptance of the new version.' },
-
-    { t: 'h2', x: '17. Governing law and jurisdiction' },
-    { t: 'p', x: 'These Terms are governed by Brazilian law. The courts of São Paulo/SP are elected to settle disputes, without prejudice to the consumer’s right to sue in their own place of residence.' },
-
-    { t: 'h2', x: '18. Contact' },
+const partnerTerms: LegalDoc = {
+  slug: 'parceiros',
+  title: `Partner Terms`,
+  intro: `Conditions for marinas, tour operators, rental companies, marine service providers and sellers who offer their services through Boat Net. Acceptance takes place in the app, during partner registration.`,
+  seoTitle: `Partner Terms | Boat Net`,
+  seoDescription: `Rules for Boat Net partners: requirements, listings, 10% and 1% commission, payouts, cancellations, invoices and responsibilities.`,
+  blocks: [
+    { t: 'h2', x: `1. Parties and purpose` },
+    { t: 'p', x: `These Terms are entered into between ${COMPANY_NAME}, CNPJ ${COMPANY_CNPJ} (“Boat Net”) and the partner identified in the registration (“Partner”). The purpose is <strong>paid intermediation</strong>: Boat Net promotes the Partner's offers, receives orders and payments from customers and passes the amounts on to the Partner. The Partner performs the service and is responsible for it. These Terms complement the <a href="./termos">Terms of Use</a>.` },
+    { t: 'h2', x: `2. Partner requirements` },
+    { t: 'ul', x: [
+      `Active CNPJ or MEI with a compatible activity.`,
+      `Boats registered with the Harbour Master, documents up to date, a licensed skipper, safety equipment and insurance where required.`,
+      `Registration with Cadastur (Brazilian Ministry of Tourism) where the activity requires it (tours and tourism).`,
+      `A bank account or Pix key held by the Partner itself to receive payouts.`,
+      `Keep all of the above valid during the partnership and inform Boat Net of any change.`
+    ] },
+    { t: 'h2', x: `3. Listings, prices and availability` },
+    { t: 'ul', x: [
+      `The Partner sets prices, conditions and listing information and guarantees they are true. Items not included in the price must be described.`,
+      `The Partner must accept or decline each request promptly and decline when not available.`,
+      `Boat Net may review, pause or remove listings and suspend accounts in case of false information, upheld reports, repeated complaints or breach of these Terms.`
+    ] },
+    { t: 'h2', x: `4. Commission` },
+    { t: 'ul', x: [
+      `<strong>10%</strong> of the value of each rental, tour, tourism, service or berth order paid through the app. The payment processing fee is included in this 10%.`,
+      `<strong>1%</strong> of the sale price of a boat sold to a buyer introduced by Boat Net, paid by the seller outside the app (Pix or bank slip, against a Boat Net invoice) within 5 business days after the purchase agreement is signed. The commission is due even if the deal is closed directly between the parties within 12 months after Boat Net introduced the buyer (arts. 725 and 727 of the Brazilian Civil Code). The Partner must record “Deal closed” or “Not closed” in the app.`
+    ] },
+    { t: 'h2', x: `5. Payouts` },
+    { t: 'ul', x: [
+      `The order value, minus the commission, becomes available for payout <strong>7 days after</strong> the order is marked as Completed, provided there is no open refund or dispute. Until then it appears in the dashboard as “To receive”.`,
+      `The payout is made within <strong>30 days</strong> after the service is completed, by transfer to the Partner's account.`,
+      `In a late cancellation by the customer (50% refund or no refund), the retained amount is paid to the Partner, minus the commission, under the same rules.`
+    ] },
+    { t: 'h2', x: `6. Cancellations by the Partner` },
+    { t: 'ul', x: [
+      `If the Partner cancels a paid order for its own reasons (unavailability, a problem with the boat, withdrawal), the customer receives 100% and the payment processing fee for that transaction may be deducted from future payouts.`,
+      `Cancellation due to bad weather or by order of the Maritime Authority does not result in any deduction.`,
+      `Repeated cancellations may lead to account suspension.`
+    ] },
+    { t: 'h2', x: `7. Invoices and taxes` },
+    { t: 'p', x: `The Partner issues the service invoice to the customer for the full order value. Boat Net issues an invoice only for its commission. Each party is responsible for its own taxes.` },
+    { t: 'h2', x: `8. Liability and right of recourse` },
+    { t: 'p', x: `The Partner is responsible for performing the service, for safety on board and for any damage caused to customers or third parties. If Boat Net is ordered to pay or has to compensate anyone because of a failure by the Partner, the Partner will reimburse Boat Net, which may deduct the amount from future payouts.` },
+    { t: 'h2', x: `9. Conduct` },
+    { t: 'p', x: `It is forbidden to arrange payment outside the app for orders started in the app, ask customers for card details, publish false content or third-party content without permission, discriminate against customers or break safety rules.` },
+    { t: 'h2', x: `10. Personal data` },
+    { t: 'p', x: `The Partner uses customers' data (name, contact and order details) only to fulfil the order, does not share it with third parties and does not use it for marketing without the customer's consent.` },
+    { t: 'h2', x: `11. Term and termination` },
+    { t: 'p', x: `Indefinite term. Either party may end the partnership through the app or by email, keeping the obligations for orders already confirmed and any commissions due.` },
+    { t: 'h2', x: `12. Changes and jurisdiction` },
+    { t: 'p', x: `Boat Net may update these Terms with 15 days' notice. The courts of São Paulo/SP are chosen.` },
+    { t: 'h2', x: `13. Contact` },
     { t: 'p', x: `<a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>` }
   ]
 }
+
 
 const support: LegalDoc = {
   slug: 'suporte',
@@ -272,9 +308,9 @@ const deleteAccount: LegalDoc = {
     { t: 'ol', x: [
       'Open the Boat Net app.',
       'Tap <strong>Profile</strong>.',
-      'Tap <strong>Settings</strong>.',
-      'Tap <strong>Delete account</strong>.',
-      'Confirm the deletion.'
+      'Tap <strong>Privacy</strong>.',
+      'Tap <strong>Request account deletion</strong> (“Solicitar exclusão da conta”).',
+      'Confirm the request.'
     ] },
     { t: 'p', x: 'The request is recorded immediately and processed within 30 days.' },
 
@@ -306,7 +342,7 @@ const deleteAccount: LegalDoc = {
     { t: 'ul', x: [
       '<strong>Orders in progress</strong> must be completed or cancelled first.',
       '<strong>Pending refunds</strong> should be settled first, or you may have difficulty receiving them.',
-      '<strong>Wallet balance</strong>, if any, should be withdrawn first.',
+      '<strong>Partners:</strong> amounts still “To receive” continue to be paid out under the Partner Terms.',
       '<strong>Deletion is permanent.</strong> The account cannot be recovered afterwards. To return, you will need to create a new account.'
     ] },
 
@@ -330,10 +366,10 @@ export const en: LegalBundle = {
     },
     back: 'Back to home',
     updatedLabel: 'Last updated',
-    updatedDate: '2 August 2026',
+    updatedDate: '5 December 2026',
     prevailNotice:
       'Boat Net operates in Brazil. This is a translation provided for convenience; in the event of any discrepancy, the Portuguese version prevails.',
     rights: 'All rights reserved.'
   },
-  docs: { privacidade: privacy, termos: terms, suporte: support, 'excluir-conta': deleteAccount, parceiros: pt.docs.parceiros }
+  docs: { privacidade: privacy, termos: terms, suporte: support, 'excluir-conta': deleteAccount, parceiros: partnerTerms }
 }
