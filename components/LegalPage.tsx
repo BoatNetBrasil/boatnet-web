@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Locale } from '@/lib/i18n'
-import { LEGAL_EMAIL, getLegalChrome, legalSlugs, type Block, type LegalDoc } from '@/lib/legal'
+import { COMPANY_ADDRESS, COMPANY_CNPJ, COMPANY_NAME, LEGAL_EMAIL, getLegalChrome, legalSlugs, type Block, type LegalDoc } from '@/lib/legal'
 
 function Content({ blocks }: { blocks: Block[] }) {
   return (
@@ -111,6 +111,9 @@ export function LegalPage({ locale, doc }: { locale: Locale; doc: LegalDoc }) {
         <div className="legal-container">
           <p>
             <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a>
+          </p>
+          <p>
+            {COMPANY_NAME} · CNPJ {COMPANY_CNPJ} · {COMPANY_ADDRESS}
           </p>
           <p>© {new Date().getFullYear()} Boat Net. {chrome.rights}</p>
         </div>

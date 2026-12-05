@@ -1,3 +1,4 @@
+import { pt } from './pt'
 import type { LegalBundle, LegalDoc } from './types'
 import { COMPANY_ADDRESS, COMPANY_NAME, LEGAL_EMAIL } from './types'
 
@@ -324,7 +325,8 @@ export const en: LegalBundle = {
       privacidade: 'Privacy Policy',
       termos: 'Terms of Use',
       suporte: 'Support',
-      'excluir-conta': 'Delete my account'
+      'excluir-conta': 'Delete my account',
+      parceiros: 'Partner Terms'
     },
     back: 'Back to home',
     updatedLabel: 'Last updated',
@@ -333,5 +335,5 @@ export const en: LegalBundle = {
       'Boat Net operates in Brazil. This is a translation provided for convenience; in the event of any discrepancy, the Portuguese version prevails.',
     rights: 'All rights reserved.'
   },
-  docs: { privacidade: privacy, termos: terms, suporte: support, 'excluir-conta': deleteAccount }
+  docs: { privacidade: privacy, termos: terms, suporte: support, 'excluir-conta': deleteAccount, parceiros: pt.docs.parceiros }
 }

@@ -32,7 +32,7 @@ import {
   Wrench,
   X
 } from 'lucide-react'
-import { getLegalChrome, legalSlugs } from '@/lib/legal'
+import { COMPANY_ADDRESS, COMPANY_CNPJ, COMPANY_NAME, getLegalChrome, legalSlugs } from '@/lib/legal'
 import { localeMeta, locales, type Locale, type Messages } from '@/lib/i18n'
 
 const serviceIcons: LucideIcon[] = [ShoppingBag, Store, Ship, Waves, Wrench, Building2]
@@ -433,7 +433,7 @@ function Footer({ locale, t }: { locale: Locale; t: Messages }) {
           <div><h3>{getLegalChrome(locale).heading}</h3>{legalSlugs.map((slug) => (<Link key={slug} href={`/${locale}/${slug}`}>{getLegalChrome(locale).items[slug]}</Link>))}</div>
           <div><h3>{t.footer.contact}</h3><a href="mailto:contato@boatnet.com.br"><Mail size={15} />contato@boatnet.com.br</a><a href="https://www.instagram.com/boatnet/" target="_blank" rel="noreferrer"><Instagram size={15} />Instagram</a><a href="https://www.linkedin.com/company/boat-net/" target="_blank" rel="noreferrer"><Linkedin size={15} />LinkedIn</a></div>
         </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} Boat Net. {t.footer.rights}</span><LanguageSelector locale={locale} label={t.a11y.language} /></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} Boat Net. {t.footer.rights}<br /><small>{COMPANY_NAME} · CNPJ {COMPANY_CNPJ} · {COMPANY_ADDRESS}</small></span><LanguageSelector locale={locale} label={t.a11y.language} /></div>
       </div>
     </footer>
   )

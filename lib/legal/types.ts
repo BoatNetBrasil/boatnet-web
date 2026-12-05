@@ -1,11 +1,12 @@
 import type { Locale } from '../i18n'
 
-export const legalSlugs = ['privacidade', 'termos', 'suporte', 'excluir-conta'] as const
+export const legalSlugs = ['privacidade', 'termos', 'parceiros', 'suporte', 'excluir-conta'] as const
 export type LegalSlug = (typeof legalSlugs)[number]
 
 export const LEGAL_EMAIL = 'contato@boatnet.com.br'
 export const COMPANY_NAME = 'BOAT NET TECNOLOGIA E INTERMEDIAÇÃO LTDA'
-export const COMPANY_ADDRESS = 'Rua Trasybulo P. de Albuquerque, 1501 — São Paulo/SP — CEP 04787-001'
+export const COMPANY_CNPJ = '64.283.660/0001-00'
+export const COMPANY_ADDRESS = 'Rua Trasybulo P. de Albuquerque, 1501 — Jardim Santa Helena — São Paulo/SP — CEP 04787-001'
 
 export type Block =
   | { t: 'p'; x: string }

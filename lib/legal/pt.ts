@@ -1,5 +1,5 @@
 import type { LegalBundle, LegalDoc } from './types'
-import { COMPANY_ADDRESS, COMPANY_NAME, LEGAL_EMAIL } from './types'
+import { COMPANY_ADDRESS, COMPANY_CNPJ, COMPANY_NAME, LEGAL_EMAIL } from './types'
 
 /* ------------------------------------------------------------------ */
 /* 1. POLÍTICA DE PRIVACIDADE                                          */
@@ -14,8 +14,8 @@ const privacidade: LegalDoc = {
   seoDescription: 'Como a Boat Net coleta, usa, compartilha e protege seus dados pessoais, conforme a Lei Geral de Proteção de Dados.',
   blocks: [
     { t: 'h2', x: 'Quem somos' },
-    { t: 'p', x: `${COMPANY_NAME}, estabelecida na ${COMPANY_ADDRESS}, é a controladora dos dados pessoais tratados no aplicativo e neste site, nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018).` },
-    { t: 'p', x: `Para qualquer assunto relacionado a dados pessoais, o canal é <a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>.` },
+    { t: 'p', x: `${COMPANY_NAME}, estabelecida na ${COMPANY_ADDRESS}, CNPJ ${COMPANY_CNPJ}, é a controladora dos dados pessoais tratados no aplicativo e neste site, nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018).` },
+    { t: 'p', x: `<strong>Canal de privacidade (encarregado):</strong> <a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>, com o assunto “Privacidade”. Como agente de tratamento de pequeno porte (Resolução CD/ANPD nº 2/2022), mantemos este canal para atender os titulares.` },
 
     { t: 'h2', x: 'Quais dados coletamos' },
     { t: 'h3', x: 'Dados que você fornece' },
@@ -25,7 +25,9 @@ const privacidade: LegalDoc = {
       'Cidade e região.',
       'Documentos de identificação, quando você solicita verificação como parceiro.',
       'Dados da sua empresa, se você se cadastra como parceiro: razão social, CNPJ, segmento e contato.',
-      'Mensagens enviadas pelo chat de suporte.',
+      'CPF, no momento do pagamento, para identificar o pagador e prevenir fraude.',
+      'Mensagens enviadas pelo chat do pedido e pelo suporte.',
+      'Denúncias e bloqueios que você registra.',
       'Fotos, descrições e condições dos anúncios, se você é parceiro.'
     ] },
     { t: 'h3', x: 'Dados coletados automaticamente' },
@@ -48,6 +50,7 @@ const privacidade: LegalDoc = {
       ['Enviar avisos sobre seus pedidos', 'Execução de contrato'],
       ['Mostrar ofertas próximas a você', 'Consentimento'],
       ['Prevenir fraude e uso indevido', 'Legítimo interesse'],
+      ['Moderar conteúdo (denúncias e bloqueios)', 'Legítimo interesse'],
       ['Cumprir obrigações fiscais e legais', 'Obrigação legal']
     ] },
 
@@ -66,7 +69,8 @@ const privacidade: LegalDoc = {
       ['Registros de transações', '5 anos após a transação', 'Legislação fiscal e Código de Defesa do Consumidor'],
       ['Documentos de verificação', 'Enquanto o selo estiver ativo, e 5 anos após', 'Prevenção à fraude e defesa'],
       ['Registros de acesso', '6 meses', 'Marco Civil da Internet'],
-      ['Mensagens de suporte', '2 anos', 'Histórico de atendimento']
+      ['Mensagens de suporte e do chat do pedido', '2 anos', 'Histórico de atendimento'],
+      ['Denúncias e bloqueios', '2 anos', 'Segurança da comunidade']
     ] },
     { t: 'p', x: 'Encerrada a conta, os dados são eliminados, exceto os que a lei obriga a manter — que ficam em armazenamento restrito, usados apenas para essa finalidade.' },
 
@@ -121,113 +125,184 @@ const termos: LegalDoc = {
   slug: 'termos',
   title: 'Termos de Uso',
   intro:
-    'Ao usar o aplicativo ou o site da Boat Net, você concorda com estes Termos. Eles explicam o que a plataforma faz, o que cada parte é responsável e como funcionam pedidos, pagamentos e cancelamentos.',
+    'Ao usar o aplicativo ou o site da Boat Net, você concorda com estes Termos. Eles explicam o que a plataforma faz, como funcionam pedidos, pagamentos e cancelamentos e o que cabe a cada parte.',
   seoTitle: 'Termos de Uso | Boat Net',
-  seoDescription: 'Condições de uso da plataforma Boat Net: intermediação, pedidos, pagamentos, cancelamento e responsabilidades.',
+  seoDescription: 'Condições de uso da Boat Net: intermediação, pedidos, pagamento, comissão, cancelamento, compra e venda e responsabilidades.',
   blocks: [
-    { t: 'h2', x: '1. O que é a Boat Net' },
-    { t: 'p', x: `A Boat Net é uma <strong>plataforma de intermediação</strong> operada por ${COMPANY_NAME}. Conectamos pessoas interessadas em embarcações, passeios, serviços náuticos e vagas de marina a parceiros que oferecem esses produtos e serviços.` },
-    { t: 'note', x: 'A Boat Net não é proprietária das embarcações, não opera passeios e não executa serviços náuticos. Quem presta o serviço é o parceiro. A Boat Net oferece o ambiente digital, o processo de verificação, o meio de pagamento e o suporte.' },
+    { t: 'h2', x: '1. Quem somos' },
+    { t: 'p', x: `A Boat Net é operada por ${COMPANY_NAME}, CNPJ ${COMPANY_CNPJ}, com sede na ${COMPANY_ADDRESS}. Ao criar uma conta ou usar o aplicativo e este site, você declara que leu e aceita estes Termos e a <a href="./privacidade">Política de Privacidade</a>.` },
 
-    { t: 'h2', x: '2. Quem pode usar' },
-    { t: 'p', x: 'É necessário ter 18 anos ou mais e capacidade civil plena. Parceiros precisam de CNPJ ativo ou registro profissional compatível com a atividade oferecida, além das licenças exigidas pela legislação náutica.' },
+    { t: 'h2', x: '2. O que é a Boat Net' },
+    { t: 'p', x: 'A Boat Net é uma <strong>plataforma de intermediação</strong> que conecta pessoas a parceiros do mercado náutico: marinas, empresas de passeio, locadores de embarcações, prestadores de serviços náuticos e anunciantes de embarcações à venda. As categorias são: aluguel de embarcações, passeios e turismo, serviços náuticos, vagas de marina e compra e venda.' },
+    { t: 'note', x: 'A Boat Net não é proprietária das embarcações, não presta os serviços anunciados e não é parte do contrato de compra e venda de embarcações. Quem executa cada serviço é o parceiro identificado no anúncio e no pedido.' },
 
-    { t: 'h2', x: '3. Sua conta' },
-    { t: 'p', x: 'Você é responsável por manter suas credenciais em segurança e por toda atividade realizada na sua conta. Informe dados verdadeiros e mantenha-os atualizados.' },
-    { t: 'p', x: 'Podemos suspender ou encerrar contas com informações falsas, indício de uso fraudulento ou violação destes Termos.' },
-
-    { t: 'h2', x: '4. Parceiros verificados' },
-    { t: 'p', x: 'O selo de parceiro verificado indica que analisamos os documentos apresentados pelo parceiro e que eles estavam regulares no momento da análise.' },
-    { t: 'note', x: 'A verificação é confirmação de identidade e regularidade documental. Não é garantia de qualidade, disponibilidade ou adequação do serviço às suas expectativas.' },
-
-    { t: 'h2', x: '5. Como funciona um pedido' },
-    { t: 'ol', x: [
-      'Você escolhe uma oferta e envia um pedido.',
-      'O parceiro aprova ou recusa.',
-      'Aprovado o pedido, o pagamento é processado.',
-      'O serviço é executado conforme as condições informadas na oferta.',
-      'Concluído o serviço, o pedido é encerrado.'
+    { t: 'h2', x: '3. Quem pode usar' },
+    { t: 'ul', x: [
+      'Pessoas com 18 anos ou mais e plena capacidade civil.',
+      'Parceiros que recebem pagamentos pelo app precisam de CNPJ ou MEI ativo, enviar os documentos pedidos na verificação e aceitar o <a href="./parceiros">Termo de Parceiro</a>.'
     ] },
-    { t: 'p', x: 'As condições específicas de cada oferta — data, horário, duração, itens inclusos, número de pessoas, ponto de encontro e regras de cancelamento — são definidas pelo parceiro e apresentadas antes da sua confirmação.' },
 
-    { t: 'h2', x: '6. Pagamentos' },
-    { t: 'p', x: 'Os pagamentos são processados pela <strong>Stripe</strong>. A Boat Net não armazena dados completos de cartão.' },
-    { t: 'p', x: 'Ao confirmar um pedido, você autoriza a cobrança do valor total apresentado. Em determinados fluxos, o valor é autorizado no momento do pedido e efetivamente capturado apenas quando o parceiro confirma a prestação.' },
-    { t: 'p', x: 'Os meios de pagamento aceitos são informados no aplicativo e podem variar conforme o tipo de serviço.' },
+    { t: 'h2', x: '4. Sua conta' },
+    { t: 'p', x: 'Você é responsável pelos dados informados e pela segurança do seu login. Avise-nos pelo Suporte se suspeitar de uso indevido. Podemos suspender ou encerrar contas com informações falsas, fraude ou violação destes Termos.' },
+
+    { t: 'h2', x: '5. Como funciona um pedido (aluguel, passeio, serviço e vaga)' },
+    { t: 'ol', x: [
+      'Você escolhe a oferta, o dia e o horário de início. Todos os horários são de <strong>Brasília</strong>.',
+      'O pedido fica <strong>“Aguardando parceiro”</strong>. O parceiro pode aceitar ou recusar (por exemplo, por indisponibilidade ou mau tempo). Recusado, nada é cobrado.',
+      'Aceito, você vê o botão <strong>Pagar</strong>. Antes de pagar, o app mostra o resumo: serviço, parceiro, data, valor total e política de cancelamento.',
+      'O pagamento é cobrado <strong>na hora</strong> e o pedido passa para <strong>“Confirmado”</strong>.',
+      'Depois do serviço, o parceiro marca o pedido como <strong>“Concluído”</strong>.'
+    ] },
+    { t: 'p', x: 'Itens que não estão incluídos no valor do pedido (por exemplo, marinheiro, combustível extra ou consumo a bordo) são informados no anúncio ou no pedido e combinados diretamente com o parceiro pelo chat do pedido. Se o pedido não for pago até a data do serviço, ele expira e nada é cobrado.' },
+
+    { t: 'h2', x: '6. Preço e pagamento' },
+    { t: 'ul', x: [
+      'O preço é definido pelo parceiro e calculado pelo nosso servidor. <strong>O valor que você vê antes de pagar é o valor cobrado.</strong>',
+      '<strong>Você não paga taxa de serviço à Boat Net.</strong>',
+      'Os pagamentos são processados pela <strong>Stripe</strong>, instituição de pagamento. A Boat Net não armazena o número do seu cartão. A cobrança aparece na fatura como <strong>BOAT NET</strong>.',
+      'No momento, os pagamentos pelo app são feitos com cartão de crédito.'
+    ] },
 
     { t: 'h2', x: '7. Remuneração da Boat Net' },
-    { t: 'p', x: 'A Boat Net cobra uma <strong>taxa de intermediação</strong> sobre as transações realizadas na plataforma. O percentual varia conforme o tipo de serviço, a categoria da oferta e as condições acordadas com cada parceiro.' },
-    { t: 'note', x: 'O valor exato que você paga é sempre apresentado de forma discriminada antes da confirmação do pedido. Você nunca é cobrado por valor que não tenha visto e confirmado previamente.' },
-    { t: 'p', x: 'Para parceiros, as condições comerciais aplicáveis — percentuais, prazos de repasse e eventuais taxas fixas — constam do contrato de parceria firmado com a Boat Net.' },
+    { t: 'p', x: 'A Boat Net é remunerada pelos parceiros: <strong>10%</strong> do valor dos pedidos de aluguel, passeio, turismo, serviços e vagas de marina; e <strong>1%</strong> do valor da venda nos negócios de compra e venda fechados a partir de contato feito pela plataforma, pago pelo anunciante fora do app. O cliente e o comprador não pagam comissão.' },
 
     { t: 'h2', x: '8. Cancelamento e reembolso' },
-    { t: 'p', x: 'As regras de cancelamento de cada oferta são definidas pelo parceiro e informadas antes da contratação. Leia-as antes de confirmar.' },
-    { t: 'h3', x: 'Direito de arrependimento' },
-    { t: 'p', x: 'Nos termos do artigo 49 do Código de Defesa do Consumidor, você pode desistir da contratação em até 7 dias corridos, contados da contratação, desde que o serviço ainda não tenha sido prestado.' },
-    { t: 'h3', x: 'Reembolsos' },
-    { t: 'p', x: 'Reembolsos aprovados são processados pelo mesmo meio de pagamento utilizado. O prazo de crédito depende da operadora do cartão e foge ao controle da Boat Net.' },
-    { t: 'h3', x: 'Não comparecimento' },
-    { t: 'p', x: 'Em caso de não comparecimento de qualquer das partes no horário e local combinados, aplicam-se as condições informadas na oferta no momento da contratação.' },
-    { t: 'h3', x: 'Cancelamento pelo parceiro' },
-    { t: 'p', x: 'Se o parceiro cancelar um serviço já pago, você tem direito ao reembolso integral do valor pago, sem prejuízo de outros direitos previstos em lei.' },
-
-    { t: 'h2', x: '9. Disputas' },
-    { t: 'p', x: 'Se algo não ocorrer conforme o contratado, abra uma conversa de suporte pelo próprio pedido no aplicativo. A Boat Net atuará como mediadora entre você e o parceiro, com acesso ao histórico da jornada.' },
-    { t: 'p', x: 'A mediação da Boat Net não afasta o seu direito de recorrer aos órgãos de defesa do consumidor ou ao Poder Judiciário.' },
-
-    { t: 'h2', x: '10. Responsabilidades' },
-    { t: 'h3', x: 'Da Boat Net' },
-    { t: 'ul', x: [
-      'Manter a plataforma disponível e funcional.',
-      'Processar pagamentos com segurança.',
-      'Verificar a documentação apresentada pelos parceiros.',
-      'Oferecer suporte e mediar disputas.',
-      'Tratar seus dados conforme a Política de Privacidade.'
+    { t: 'h3', x: 'Cancelamento pelo cliente, depois de pago' },
+    { t: 'table', head: ['Quando você cancela', 'Reembolso'], rows: [
+      ['Em até 7 dias após o pagamento, desde que o serviço ainda não tenha acontecido (direito de arrependimento, art. 49 do CDC)', '<strong>100%</strong>'],
+      ['Com 7 dias ou mais de antecedência da data do serviço', '<strong>100%</strong>'],
+      ['Entre 7 dias e 48 horas antes', '<strong>50%</strong>'],
+      ['Com menos de 48 horas, ou não comparecimento', '<strong>Sem reembolso</strong>']
     ] },
+    { t: 'p', x: '<strong>Cancelamento pelo parceiro, por mau tempo, por determinação da Marinha ou pela Boat Net:</strong> reembolso de 100%.' },
+    { t: 'ul', x: [
+      'Antes do pagamento, você pode cancelar a solicitação a qualquer momento, sem custo.',
+      'O app mostra quanto você vai receber antes de você confirmar o cancelamento.',
+      'O reembolso é feito automaticamente no mesmo cartão usado no pagamento. O prazo para aparecer na fatura depende do seu banco.'
+    ] },
+
+    { t: 'h2', x: '9. Compra e venda de embarcações' },
+    { t: 'p', x: 'Nos anúncios de venda, você envia uma <strong>solicitação de compra</strong>. Não há pagamento pelo app. A negociação, a visita, a vistoria, a documentação (como o TIE/TIEM na Capitania dos Portos) e o pagamento são feitos diretamente entre comprador e vendedor.' },
+    { t: 'note', x: 'A Boat Net não garante o estado, a documentação ou a propriedade da embarcação. Recomendamos vistoria por profissional e conferência dos documentos antes de qualquer pagamento.' },
+
+    { t: 'h2', x: '10. Parceiros verificados' },
+    { t: 'p', x: 'O selo de verificado indica que analisamos os documentos do parceiro e que eles estavam regulares no momento da análise. Não é garantia de qualidade ou de adequação do serviço às suas expectativas.' },
+
+    { t: 'h2', x: '11. Segurança e responsabilidades' },
     { t: 'h3', x: 'Do parceiro' },
     { t: 'ul', x: [
       'Executar o serviço conforme anunciado.',
-      'Manter documentação, licenças e seguros exigidos pela legislação náutica.',
-      'Garantir condições adequadas de segurança e conservação das embarcações e equipamentos.',
-      'Cumprir as normas da autoridade marítima.',
-      'Prestar informações verdadeiras nos anúncios.'
+      'Manter a embarcação e a documentação em dia, condutor habilitado, equipamentos de segurança e seguro quando exigido.',
+      'Cumprir as normas da Autoridade Marítima.'
     ] },
     { t: 'h3', x: 'Sua' },
     { t: 'ul', x: [
-      'Fornecer informações verdadeiras.',
-      'Comparecer no horário e local combinados.',
-      'Seguir as orientações de segurança do parceiro e da tripulação.',
-      'Usar a plataforma de boa-fé e conforme a lei.'
+      'Seguir as orientações de segurança do parceiro e da tripulação, respeitar a lotação e usar colete quando indicado.',
+      'Comparecer no horário e local combinados e usar a plataforma de boa-fé.'
     ] },
-    { t: 'p', x: 'A Boat Net não responde por danos decorrentes da execução do serviço pelo parceiro, ressalvadas as hipóteses de responsabilidade previstas em lei, especialmente no Código de Defesa do Consumidor, e sem prejuízo da mediação de disputas.' },
+    { t: 'h3', x: 'Da Boat Net' },
+    { t: 'p', x: 'Verificar documentos dos parceiros antes de liberar recebimentos, oferecer pagamento protegido, suporte e mediação pelo app, e responder nos limites previstos no Código de Defesa do Consumidor.' },
 
-    { t: 'h2', x: '11. Conteúdo publicado' },
-    { t: 'p', x: 'Os parceiros são responsáveis pelo conteúdo de seus anúncios. Ao publicar, o parceiro declara possuir os direitos sobre as imagens e informações e autoriza a Boat Net a exibi-las na plataforma e em materiais de divulgação da própria plataforma.' },
-    { t: 'p', x: 'Podemos remover, sem aviso prévio, conteúdo ilegal, enganoso, ofensivo, que viole direitos de terceiros ou estes Termos.' },
+    { t: 'h2', x: '12. Conteúdo, denúncias e bloqueio' },
+    { t: 'p', x: 'Quem publica anúncios, fotos e mensagens é responsável pelo conteúdo. Conteúdo falso, ilegal, ofensivo ou enganoso pode ser removido e a conta suspensa. Você pode <strong>denunciar</strong> anúncios e mensagens e <strong>bloquear</strong> usuários diretamente no app; analisamos as denúncias e tomamos providências.' },
 
-    { t: 'h2', x: '12. Uso indevido' },
-    { t: 'p', x: 'É vedado usar a plataforma para: contornar o processo de pagamento, contratar fora da plataforma serviços descobertos por meio dela, publicar informação falsa, praticar discriminação, assediar outros usuários, extrair dados de forma automatizada ou tentar comprometer a segurança do sistema.' },
+    { t: 'h2', x: '13. O que não é permitido' },
+    { t: 'p', x: 'Usar o app para fraude; publicar informações falsas; combinar o pagamento por fora para escapar da plataforma em pedidos iniciados pelo app; assediar ou ofender outras pessoas; extrair dados de forma automatizada; violar a lei ou direitos de terceiros.' },
 
-    { t: 'h2', x: '13. Suporte' },
-    { t: 'p', x: 'O suporte da Boat Net acontece <strong>dentro do aplicativo</strong>, no chat próprio, que preserva o contexto e o histórico da sua jornada. Veja a página de <a href="./suporte">Suporte</a>.' },
+    { t: 'h2', x: '14. Suporte e reclamações' },
+    { t: 'p', x: `O atendimento é feito pelo <strong>chat de Suporte</strong> do app (Perfil → Suporte) e pelo e-mail <a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>. Respondemos em até 5 dias. Você também pode procurar o Procon ou o consumidor.gov.br. Veja a página de <a href="./suporte">Suporte</a>.` },
 
-    { t: 'h2', x: '14. Encerramento da conta' },
-    { t: 'p', x: 'Você pode encerrar sua conta a qualquer momento pelo aplicativo. Pedidos em andamento devem ser concluídos ou cancelados antes. Veja <a href="./excluir-conta">Excluir minha conta</a>.' },
-    { t: 'p', x: 'Podemos encerrar contas que violem estes Termos, com aviso prévio sempre que possível.' },
+    { t: 'h2', x: '15. Encerrar sua conta' },
+    { t: 'p', x: 'Você pode pedir a exclusão da conta a qualquer momento em <strong>Perfil → Privacidade → Solicitar exclusão da conta</strong>, depois de concluir ou cancelar os pedidos em andamento. Veja <a href="./excluir-conta">Excluir minha conta</a>.' },
 
-    { t: 'h2', x: '15. Disponibilidade' },
-    { t: 'p', x: 'Trabalhamos para manter a plataforma disponível, mas ela pode ficar indisponível por manutenção, falhas técnicas ou eventos fora do nosso controle. Não garantimos disponibilidade ininterrupta.' },
+    { t: 'h2', x: '16. Disponibilidade' },
+    { t: 'p', x: 'Trabalhamos para manter a plataforma disponível, mas ela pode ficar indisponível por manutenção, falhas técnicas ou eventos fora do nosso controle.' },
 
-    { t: 'h2', x: '16. Alterações destes Termos' },
-    { t: 'p', x: 'Podemos alterar estes Termos. Mudanças relevantes serão comunicadas com pelo menos 15 dias de antecedência pelo aplicativo ou por e-mail. O uso continuado após esse prazo significa concordância com a nova versão.' },
+    { t: 'h2', x: '17. Alterações' },
+    { t: 'p', x: 'Podemos atualizar estes Termos. Mudanças relevantes serão avisadas no app com pelo menos 15 dias de antecedência.' },
 
-    { t: 'h2', x: '17. Lei aplicável e foro' },
-    { t: 'p', x: 'Estes Termos são regidos pela lei brasileira. Fica eleito o foro da Comarca de São Paulo/SP para dirimir controvérsias, ressalvado o direito do consumidor de demandar no foro do seu domicílio.' },
+    { t: 'h2', x: '18. Lei e foro' },
+    { t: 'p', x: 'Aplica-se a lei brasileira. Fica eleito o foro da Comarca de São Paulo/SP, ressalvado o direito do consumidor de propor ação no foro do seu domicílio.' },
 
-    { t: 'h2', x: '18. Contato' },
+    { t: 'h2', x: '19. Contato' },
+    { t: 'p', x: `${COMPANY_NAME} · CNPJ ${COMPANY_CNPJ}<br>${COMPANY_ADDRESS}<br><a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>` }
+  ]
+}
+
+/* ------------------------------------------------------------------ */
+/* 2b. TERMO DE PARCEIRO                                               */
+/* ------------------------------------------------------------------ */
+
+const parceiros: LegalDoc = {
+  slug: 'parceiros',
+  title: 'Termo de Parceiro',
+  intro:
+    'Condições para marinas, operadores de passeio, locadores, prestadores de serviços náuticos e anunciantes que oferecem seus serviços pela Boat Net. O aceite é feito no app, no cadastro de parceiro.',
+  seoTitle: 'Termo de Parceiro | Boat Net',
+  seoDescription: 'Regras para parceiros da Boat Net: requisitos, anúncios, comissão de 10% e 1%, repasse, cancelamentos, notas fiscais e responsabilidades.',
+  blocks: [
+    { t: 'h2', x: '1. Partes e objeto' },
+    { t: 'p', x: `Este Termo é celebrado entre ${COMPANY_NAME}, CNPJ ${COMPANY_CNPJ} (“Boat Net”) e o parceiro identificado no cadastro (“Parceiro”). O objeto é a <strong>intermediação remunerada</strong>: a Boat Net divulga as ofertas do Parceiro, recebe pedidos e pagamentos de clientes e repassa os valores ao Parceiro. O Parceiro executa o serviço e responde por ele. Este Termo complementa os <a href="./termos">Termos de Uso</a>.` },
+
+    { t: 'h2', x: '2. Requisitos do Parceiro' },
+    { t: 'ul', x: [
+      'CNPJ ou MEI ativo, com atividade compatível.',
+      'Embarcações inscritas na Capitania dos Portos, com documentação em dia (TIE/TIEM), condutor habilitado, equipamentos de segurança e seguro quando exigido.',
+      'Cadastro no Cadastur, quando a atividade exigir (passeios e turismo).',
+      'Conta bancária ou chave Pix de titularidade do próprio Parceiro para receber repasses.',
+      'Manter tudo isso válido durante a parceria e informar a Boat Net sobre qualquer mudança.'
+    ] },
+
+    { t: 'h2', x: '3. Anúncios, preços e agenda' },
+    { t: 'ul', x: [
+      'O Parceiro define preços, condições e informações do anúncio e garante que são verdadeiros. Itens não incluídos no preço devem estar descritos.',
+      'O Parceiro deve aceitar ou recusar cada solicitação com rapidez e recusar quando não tiver disponibilidade.',
+      'A Boat Net pode revisar, pausar ou remover anúncios e suspender contas em caso de informação falsa, denúncia procedente, reclamações recorrentes ou violação deste Termo.'
+    ] },
+
+    { t: 'h2', x: '4. Comissão' },
+    { t: 'ul', x: [
+      '<strong>10%</strong> sobre o valor de cada pedido de aluguel, passeio, turismo, serviço ou vaga pago pelo app. A tarifa do meio de pagamento está incluída nesses 10%.',
+      '<strong>1%</strong> sobre o valor da venda de embarcação fechada com comprador apresentado pela Boat Net, pago pelo anunciante fora do app (Pix ou boleto, contra nota fiscal da Boat Net), em até 5 dias úteis após a assinatura do contrato de compra e venda. A comissão é devida mesmo que o negócio seja fechado diretamente entre as partes em até 12 meses após a apresentação do comprador pela Boat Net (arts. 725 e 727 do Código Civil). O Parceiro deve registrar no app “Negócio fechado” ou “Não fechou”.'
+    ] },
+
+    { t: 'h2', x: '5. Repasse' },
+    { t: 'ul', x: [
+      'O valor do pedido, menos a comissão, fica disponível para repasse <strong>7 dias depois</strong> de o pedido ser marcado como Concluído, desde que não haja reembolso ou disputa em aberto. Antes disso, aparece no painel como “A receber”.',
+      'O repasse é feito em até <strong>30 dias</strong> após a conclusão do serviço, por transferência para a conta do Parceiro.',
+      'Em cancelamento tardio pelo cliente (reembolso de 50% ou sem reembolso), o valor retido é repassado ao Parceiro, menos a comissão, nas mesmas regras.'
+    ] },
+
+    { t: 'h2', x: '6. Cancelamentos pelo Parceiro' },
+    { t: 'ul', x: [
+      'Se o Parceiro cancelar um pedido pago por motivo seu (indisponibilidade, problema na embarcação, desistência), o cliente recebe 100% e a tarifa do meio de pagamento dessa transação poderá ser descontada de repasses futuros.',
+      'Cancelamento por mau tempo ou determinação da Autoridade Marítima não gera desconto ao Parceiro.',
+      'Cancelamentos recorrentes podem levar à suspensão da conta.'
+    ] },
+
+    { t: 'h2', x: '7. Notas fiscais e tributos' },
+    { t: 'p', x: 'O Parceiro emite a nota fiscal do serviço ao cliente, pelo valor integral do pedido. A Boat Net emite nota fiscal apenas da sua comissão. Cada parte responde pelos próprios tributos.' },
+
+    { t: 'h2', x: '8. Responsabilidade e direito de regresso' },
+    { t: 'p', x: 'O Parceiro responde pela execução do serviço, pela segurança a bordo e pelos danos que causar a clientes ou terceiros. Se a Boat Net for condenada ou tiver que indenizar alguém por falha do Parceiro, o Parceiro reembolsará a Boat Net, que poderá descontar o valor de repasses futuros.' },
+
+    { t: 'h2', x: '9. Conduta' },
+    { t: 'p', x: 'É proibido combinar o pagamento por fora em pedidos iniciados pelo app, pedir dados do cartão do cliente, publicar conteúdo falso ou de terceiros sem autorização, discriminar clientes e descumprir normas de segurança.' },
+
+    { t: 'h2', x: '10. Dados pessoais (LGPD)' },
+    { t: 'p', x: 'O Parceiro usa os dados dos clientes (nome, contato e detalhes do pedido) somente para executar o pedido, não os compartilha com terceiros e não os usa para marketing sem consentimento do cliente.' },
+
+    { t: 'h2', x: '11. Vigência e encerramento' },
+    { t: 'p', x: 'Prazo indeterminado. Qualquer parte pode encerrar a parceria pelo app ou por e-mail, mantidas as obrigações dos pedidos já confirmados e as comissões devidas.' },
+
+    { t: 'h2', x: '12. Alterações e foro' },
+    { t: 'p', x: 'A Boat Net pode atualizar este Termo, com aviso de 15 dias. Fica eleito o foro da Comarca de São Paulo/SP.' },
+
+    { t: 'h2', x: '13. Contato' },
     { t: 'p', x: `<a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a>` }
   ]
 }
+
 
 /* ------------------------------------------------------------------ */
 /* 3. SUPORTE                                                          */
@@ -287,9 +362,9 @@ const excluirConta: LegalDoc = {
     { t: 'ol', x: [
       'Abra o aplicativo Boat Net.',
       'Toque em <strong>Perfil</strong>.',
-      'Toque em <strong>Configurações</strong>.',
-      'Toque em <strong>Excluir conta</strong>.',
-      'Confirme a exclusão.'
+      'Toque em <strong>Privacidade</strong>.',
+      'Toque em <strong>Solicitar exclusão da conta</strong>.',
+      'Confirme a solicitação.'
     ] },
     { t: 'p', x: 'A solicitação é registrada imediatamente e processada em até 30 dias.' },
 
@@ -321,7 +396,7 @@ const excluirConta: LegalDoc = {
     { t: 'ul', x: [
       '<strong>Pedidos em andamento</strong> precisam ser concluídos ou cancelados antes da exclusão.',
       '<strong>Reembolsos pendentes</strong> devem ser finalizados antes, ou você poderá ter dificuldade em recebê-los.',
-      '<strong>Saldo em carteira</strong>, se houver, deve ser resgatado antes.',
+      '<strong>Parceiros:</strong> valores ainda “A receber” continuam sendo repassados conforme o Termo de Parceiro.',
       '<strong>A exclusão é definitiva.</strong> Não é possível recuperar a conta depois. Para voltar, será preciso criar uma conta nova.'
     ] },
 
@@ -340,13 +415,14 @@ export const pt: LegalBundle = {
       privacidade: 'Política de Privacidade',
       termos: 'Termos de Uso',
       suporte: 'Suporte',
-      'excluir-conta': 'Excluir minha conta'
+      'excluir-conta': 'Excluir minha conta',
+      parceiros: 'Termo de Parceiro'
     },
     back: 'Voltar ao início',
     updatedLabel: 'Última atualização',
-    updatedDate: '2 de agosto de 2026',
+    updatedDate: '5 de dezembro de 2026',
     prevailNotice: '',
     rights: 'Todos os direitos reservados.'
   },
-  docs: { privacidade, termos, suporte, 'excluir-conta': excluirConta }
+  docs: { privacidade, termos, suporte, 'excluir-conta': excluirConta, parceiros }
 }
